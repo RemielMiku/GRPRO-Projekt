@@ -4,12 +4,52 @@ import itumulator.world.*;
 import java.awt.Color;
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) throws IOException {
-        Path Tema1 = Paths.get("../../tests/week-1");
-        FileHandler loading = new FileHandler(Tema1);
+        // simpleste løsning jeg kunne finde på til at rydde op i terminalen
+        System.out.print("\033[H\033[2J"); // Dette er en "ANSI control sequence" der sletter det der står i konsolen. Håber ikke vi skal forklare hvad den gør helt præcist me n basically den sætter cursoren i starten af terminalen og slætter alt fra start til slut. Så lidt ligesom hvis man trykker med musen i slutningen af et tekst dokument og holder slet knappen inde så den sletter fra slut til start men bare hvor den sletter omvendt fra start til slut
+        Path tests = Paths.get("tests");
+        // get all folders under the tests folder
+        ArrayList<Path> weeks = new ArrayList<>();
+        for (Path f : Files.newDirectoryStream(tests)){
+            if (Files.isDirectory(f)){
+                weeks.add(f);
+            }
+        }
+        // prompt asking for folder which prints out all folders under test
+        System.out.println("Please select a folder:");
+        for (int i = 0; i < weeks.size(); i++){
+            System.out.println((i+1) + ": " + weeks.get(i).getFileName());
+        }
+        // new scanner and store input. idk why s says resource leak but it does not sound concerning at all
+        // , det er sikkert noget skal lære om når vi har et sprog der er lower abstraction level som C hvor resource management er vigtigt btw. Ik glæd jer, memory management var IK sjovt at skulle lære.
+        Scanner s = new Scanner(System.in);
+        int n = s.nextInt()-1;
+        Path selectedWeek = weeks.get(n);
+        // get all txt files under selected fol;der
+        ArrayList<Path> files = new ArrayList<>();
+        for (Path f : Files.newDirectoryStream(selectedWeek)){
+            if (f.toString().endsWith(".txt")){
+                files.add(f);
+            }
+        }
+        // prompt asking for test file which prints out all txt files under selected folder
+        System.out.println("Please select which test file to:");
+        for (int i = 0; i < files.size(); i++){
+            System.out.println((i+1) + ": " + files.get(i).getFileName());
+        }
+        // store input:
+        int f = s.nextInt()-1;
+        Path testFile = files.get(f);
+        ///// fil vælger slut //////
+
+        
+        ///// boot worlden op //////
+        FileHandler loading = new FileHandler(testFile);
         Program program = new Program(loading.getSize(), 800, 300);
         World world = program.getWorld();
         
