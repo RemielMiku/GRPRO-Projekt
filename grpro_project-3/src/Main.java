@@ -53,7 +53,7 @@ public class Main {
         Program program = new Program(loading.getSize(), 800, 300);
         World world = program.getWorld();
         
-        DisplayInformation Burrow = new DisplayInformation(Color.black, "burrow");
+        DisplayInformation Burrow = new DisplayInformation(Color.black, "hole-small");
         program.setDisplayInformation(Burrow.class, Burrow);
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         program.setDisplayInformation(Grass.class, grass);
@@ -85,7 +85,7 @@ public class Main {
 
         // Implements all picture to classes:
         // Implements burrow.png to Burrow class
-        DisplayInformation Burrow = new DisplayInformation(Color.black, "hole");
+        DisplayInformation Burrow = new DisplayInformation(Color.black, "hole-small");
         program.setDisplayInformation(Burrow.class, Burrow);
         // Implements grass.png to Grass class
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
