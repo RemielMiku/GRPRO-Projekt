@@ -53,8 +53,8 @@ public class Main {
         Program program = new Program(loading.getSize(), 800, 300);
         World world = program.getWorld();
         
-        DisplayInformation hole = new DisplayInformation(Color.black, "hole");
-        program.setDisplayInformation(Hole.class, hole);
+        DisplayInformation Burrow = new DisplayInformation(Color.black, "burrow");
+        program.setDisplayInformation(Burrow.class, Burrow);
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         program.setDisplayInformation(Grass.class, grass);
         DisplayInformation bunny = new DisplayInformation(Color.white, "rabbit-large");
@@ -84,9 +84,9 @@ public class Main {
        //  Random rand = new Random();
 
         // Implements all picture to classes:
-        // Implements hole.png to Hole class
-        DisplayInformation hole = new DisplayInformation(Color.black, "hole");
-        program.setDisplayInformation(Hole.class, hole);
+        // Implements burrow.png to Burrow class
+        DisplayInformation Burrow = new DisplayInformation(Color.black, "hole");
+        program.setDisplayInformation(Burrow.class, Burrow);
         // Implements grass.png to Grass class
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         program.setDisplayInformation(Grass.class, grass);
@@ -94,9 +94,9 @@ public class Main {
         DisplayInformation bunny = new DisplayInformation(Color.white, "rabbit-large");
         program.setDisplayInformation(Bunny.class, bunny);
 
-        /* ///// manually add hole and bunny /////
-        Location holeLocation = new Location(rand.nextInt(size), rand.nextInt(size));
-        world.setTile(holeLocation, new Hole());
+        /* ///// manually add Burrow and bunny /////
+        Location burrowLocation = new Location(rand.nextInt(size), rand.nextInt(size));
+        world.setTile(burrowLocation, new Burrow());
 
         int amount = 2;
         Random r = new Random();

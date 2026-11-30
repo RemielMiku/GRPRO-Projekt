@@ -137,7 +137,7 @@ public class FileHandler {
         } else if (type.equals("rabbit")) {
             world.setTile(loc, new Bunny());
         } else if (type.equals("burrow")) {
-            world.setTile(loc, new Hole());
+            world.setTile(loc, new Burrow());
         } //else if (type.equals("berry")) {
             // world.setTile(loc, new BerryBush());
         // }

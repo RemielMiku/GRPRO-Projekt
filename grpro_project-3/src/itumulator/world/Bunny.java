@@ -11,7 +11,7 @@ public class Bunny implements Actor{
     int maxAge = 20;
     int adultAge = 2;
     int oldAge = 15;
-    Hole hole;
+    Burrow burrow;
     int searchRadius = 5;
     int chanceOfBaby = 50;
 
@@ -135,46 +135,46 @@ public class Bunny implements Actor{
         return (int) Math.sqrt(dx * dx + dy * dy);
     }
 
-    public Hole getHole(){
-        return hole;
+    public Burrow getBurrow(){
+        return burrow;
     }
 
-    public boolean hasHole(){
-        return hole != null;
+    public boolean hasBurrow(){
+        return burrow != null;
     }
 
-    public void setHole(Hole hole){
-        this.hole = hole;
+    public void setBurrow(Burrow burrow){
+        this.burrow = burrow;
     }
 
 
     public void sleep(World world){
         Location nowLocation = world.getLocation(this);
-        if (hole == null){
-             hole = findHole(world, nowLocation);
-            if (hole == null && !dig(world, nowLocation)){
+        if (burrow == null){
+             burrow = findBurrow(world, nowLocation);
+            if (burrow == null && !dig(world, nowLocation)){
                 move(world);
                 return;
             }
         }
-        Location holeLocation = world.getLocation(hole);
-        if (distanceCalc(nowLocation, holeLocation) <= 1){
+        Location burrowLocation = world.getLocation(burrow);
+        if (distanceCalc(nowLocation, burrowLocation) <= 1){
             world.remove(this);
         } else {
-            goFromHereToHere(world, nowLocation, holeLocation);
+            goFromHereToHere(world, nowLocation, burrowLocation);
         }
     }
 
     public boolean getUpBro(World world){
-        if (hole == null){
+        if (burrow == null){
             return false;
         }
 
-        Location holeLocation = world.getLocation(hole);
+        Location burrowLocation = world.getLocation(burrow);
 
-        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
-        if (world.isTileEmpty(holeLocation)) {
-            available.add(holeLocation);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(burrowLocation));
+        if (world.isTileEmpty(burrowLocation)) {
+            available.add(burrowLocation);
         }
         if (available.isEmpty()){
             return false;
@@ -183,13 +183,13 @@ public class Bunny implements Actor{
         return true;
     }
 
-    public Hole findHole(World world, Location location){
-        Hole h = null;
+    public Burrow findBurrow(World world, Location location){
+        Burrow h = null;
         int distance = Integer.MAX_VALUE;
         for (Location loc : world.getSurroundingTiles(location, searchRadius)){
             Object tile = world.getNonBlocking(loc);
-            if (tile instanceof Hole && distanceCalc(location, loc) < distance){
-                h = (Hole) tile;
+            if (tile instanceof Burrow && distanceCalc(location, loc) < distance){
+                h = (Burrow) tile;
                 distance = distanceCalc(location, loc);
             }
         }
@@ -200,9 +200,9 @@ public class Bunny implements Actor{
         if (world.containsNonBlocking(location)){
             return false;
         } else {
-            Hole h = new Hole();
+            Burrow h = new Burrow();
             world.setTile(location, h);
-            this.hole = h;
+            this.burrow = h;
             return true;
         }
     }
