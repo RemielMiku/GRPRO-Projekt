@@ -2,23 +2,44 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.world.*;
 import java.awt.Color;
-import java.util.*;
+import java.io.IOException;
 import java.nio.file.*;
-import java.io.*;
 
 public class Main {
 
     public static void main(String[] args) throws IOException {
+        Path Tema1 = Paths.get("../../tests/week-1");
+        FileHandler loading = new FileHandler(Tema1);
+        Program program = new Program(loading.getSize(), 800, 300);
+        World world = program.getWorld();
+        
+        DisplayInformation hole = new DisplayInformation(Color.black, "hole");
+        program.setDisplayInformation(Hole.class, hole);
+        DisplayInformation grass = new DisplayInformation(Color.green, "grass");
+        program.setDisplayInformation(Grass.class, grass);
+        DisplayInformation bunny = new DisplayInformation(Color.white, "rabbit-large");
+        program.setDisplayInformation(Bunny.class, bunny);
+        
+        loading.populate(world);
+        program.show();
+        for (int i = 0; i < 1000; i++) {
+            program.simulate();
+        }
+
+    }
+
+
+    public static void Main1(String[] args) {
         // manual world size:
-        // int size = 5;
+        int size = 5;
 
         // world size from files:
-        Path file = Paths.get("../../tests/week-1/test1.txt");
-        int size = FileHaandtering.Size(file);
+        // Path file = Paths.get("../../tests/week-1/test1.txt");
+        //  int size = FileHaandtering.Size(file);
 
         Program program = new Program(size, 800, 1000);
-        World world = program.getWorld();
-        Random rand = new Random();
+        // World world = program.getWorld();
+       //  Random rand = new Random();
 
         // Implements all picture to classes:
         // Implements hole.png to Hole class
@@ -52,9 +73,6 @@ public class Main {
             world.setTile(place, new Bunny());
         }
         */
-
-        // boot world from test
-        FileHaandtering.bootUp(world, file);
 
         program.show();
         for (int i = 0; i < 200; i++) {

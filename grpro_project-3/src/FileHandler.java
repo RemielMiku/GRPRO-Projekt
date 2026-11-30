@@ -1,0 +1,177 @@
+import itumulator.world.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+public class FileHandler {
+    private Random r = new Random();
+    private int size;
+    private List<Enteries> entries = new ArrayList<>();
+
+    
+    // Læser filen
+    public FileHandler(Path file) throws IOException {
+        List<String> lines = new ArrayList<>();
+        for (String line : Files.readAllLines(file)) {
+                lines.add(line.trim());
+        }
+        size = Integer.parseInt(lines.get(0));
+        
+        for (int i = 1; i < lines.size(); i++) {
+            entries.add(parseLine(lines.get(i)));
+        }
+    }
+
+    // Giver en ordentlig linje struktur
+    private Enteries parseLine(String line) {
+        String[] parts = line.split("\\s+");
+        String type = parts[0];
+        int amount = parseAmount(parts[1]);
+
+        Location coordinate = null;
+        if (parts.length > 2) {
+            String rest = "";
+            for (int i = 2; i < parts.length; i++) {
+                rest = rest + parts[i];
+            }
+            coordinate = parseCoordinate(rest);
+        }
+        return new Enteries(type, amount, coordinate);
+    }
+
+    // Giver tallet, hvis et interval bliver det et random tal imellem
+    private int parseAmount(String Tal) {
+        if (!Tal.contains("-")) {
+            return Integer.parseInt(Tal);
+        }
+        String[] range = Tal.split("-");
+        int min = Integer.parseInt(range[0]);
+        int max = Integer.parseInt(range[1]);
+        return min + r.nextInt(max - min + 1);
+    }
+
+    // Opgiver de rigtige koordinater i kontrast til hvilket det bliver spawnet på. 
+    private Location parseCoordinate(String text) {
+        String[] xy = text.replace("(", "").replace(")", "").split(",");
+        int x = Integer.parseInt(xy[0].trim());
+        int y = Integer.parseInt(xy[1].trim());
+        return new Location(x, y);
+    }
+    
+    // Alle de der metoder som hjælper senere
+    public int getSize() {
+        return size;
+    }
+
+    public List<Enteries> getEntries() {
+        return new ArrayList<>(entries);
+    }
+
+    // Hvor mange af hvad
+    public int amountOf(String type) {
+        int total = 0;
+        for (Enteries e : entries) {
+            if (e.type.equals(type)) {
+                total = total + e.amount;
+            }
+        }
+        return total;
+    }
+
+    // Giver om der er noget af det.
+    public boolean contains(String type) {
+        return amountOf(type) > 0;
+    }
+
+
+
+
+
+    // Placering i verden.
+    private Location randomFreeLocation(World world, boolean nonBlocking, String type) {
+        List<Location> free = new ArrayList<>();
+        for (int x = 0; x < world.getSize(); x++) {
+            for (int y = 0; y < world.getSize(); y++) {
+                Location loc = new Location(x, y);
+                boolean isFree;
+                if (nonBlocking) {
+                    isFree = !world.containsNonBlocking(loc);
+                } else {
+                    isFree = world.isTileEmpty(loc);
+                }
+                if (isFree) {
+                    free.add(loc);
+                }
+            }
+        }
+        return free.get(r.nextInt(free.size()));
+    }
+
+
+    public void populate(World world) {
+        for (Enteries e : entries) {
+            if (e.type.equals("wolf")) {
+                // hvordan man placeret en folk (PlaceFolk????(world, e.amount);
+            } else if (e.type.equals("bear")) {
+                // for (int i = 0; i < e.amount; i++) {
+                   //  Placer en bjørn(world, e.coordinate);
+                // } Det samme med Bear senere :P
+            } else {
+                for (int i = 0; i < e.amount; i++) {
+                    placeSingle(world, e.type);
+                }
+            }
+        }
+    }
+    // Placere hvis det ikke er i folk / Grupper --> :))
+    private void placeSingle(World world, String type) {
+        // kaniner blokerer som den eneste og ikke placeres i pakker , alt andet her er nonblocking
+        boolean nonBlocking = !type.equals("rabbit");
+        Location loc = randomFreeLocation(world, nonBlocking, type);
+
+        if (type.equals("grass")) {
+            world.setTile(loc, new Grass(world, loc, r.nextDouble(0.1, 1.0)));
+        } else if (type.equals("rabbit")) {
+            world.setTile(loc, new Bunny());
+        } else if (type.equals("burrow")) {
+            world.setTile(loc, new Hole());
+        } //else if (type.equals("berry")) {
+            // world.setTile(loc, new BerryBush());
+        // }
+    }
+
+    // Placere i folk :P
+    /*
+    private void placePack(World world, int amount) {
+        if (amount <= 0) {
+            return;
+        }
+        Pack pack = new Pack();
+        Location last = randomFreeLocation(world, false, "wolf");
+        world.setTile(last, new Wolf(pack));
+        for (int i = 1; i < amount; i++) {
+            last = nearbyFreeLocation(world, last, 2, "wolf");
+            world.setTile(last, new Wolf(pack));
+        }
+    }
+    */
+
+    // Placere bjørne med deres fucked teritorium
+    /*
+    private void placeBear(World world, Location coordinate) {
+        Location center = coordinate;
+        if (center == null) {
+            center = randomFreeLocation(world, false, "bear");
+        }
+        Location spot = center;
+        if (!world.isTileEmpty(center)) {
+            spot = nearbyFreeLocation(world, center, 2, "bear");
+        }
+        world.setTile(spot, new Bear(center));
+    }
+    */
+}
+
