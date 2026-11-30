@@ -15,13 +15,13 @@ public class FileHaandtering {
             String line = lines.get(i).trim();
             
             String[] delElementer = line.split("\\s++");
-            static int mængdeTingTing = parseAmount(delElementer[1]);
+            int mængdeTingTing = parseAmount(delElementer[1]);
             for ( int w = 0; w < mængdeTingTing; w++) {
                 place(world, delElementer[0]);
             }
         }
     }
-    int parseAmount(String tekst) {
+    static int parseAmount(String tekst) {
         if (!tekst.contains("-")) {
             return Integer.parseInt(tekst);
         }
