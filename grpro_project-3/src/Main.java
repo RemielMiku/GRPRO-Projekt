@@ -36,8 +36,8 @@ public class Main {
         // world size from files:
         // Path file = Paths.get("../../tests/week-1/test1.txt");
         //  int size = FileHaandtering.Size(file);
-        Path tema1 = Paths.get("../../tests/week-1/test1.txt");
-        int size = FileHaandtering.Size(file);
+        // Path tema1 = Paths.get("../../tests/week-1/test1.txt");
+        // int size = FileHaandtering.Size(file);
 
         Program program = new Program(size, 800, 1000);
         // World world = program.getWorld();
@@ -76,12 +76,6 @@ public class Main {
         }
         */
 
-<<<<<<< HEAD
-=======
-        // boot world from test
-        FileHaandtering.bootUp(world, tema1);
-
->>>>>>> de121fe8c297498b70a151c3a82abe9f6230e4c8
         program.show();
         for (int i = 0; i < 200; i++) {
             program.simulate();
