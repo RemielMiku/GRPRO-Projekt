@@ -13,7 +13,7 @@ public class Main {
         // int size = 5;
 
         // world size from files:
-        Path file = Paths.get("../../tests/week-1/test1.txt");
+        Path tema1 = Paths.get("../../tests/week-1/test1.txt");
         int size = FileHaandtering.Size(file);
 
         Program program = new Program(size, 800, 1000);
@@ -54,7 +54,7 @@ public class Main {
         */
 
         // boot world from test
-        FileHaandtering.bootUp(world, file);
+        FileHaandtering.bootUp(world, tema1);
 
         program.show();
         for (int i = 0; i < 200; i++) {
