@@ -11,7 +11,7 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
         // simpleste løsning jeg kunne finde på til at rydde op i terminalen
-        System.out.print("\033[H\033[2J"); // Dette er en "ANSI control sequence" der sletter det der står i konsolen. Håber ikke vi skal forklare hvad den gør helt præcist me n basically den sætter cursoren i starten af terminalen og slætter alt fra start til slut. Så lidt ligesom hvis man trykker med musen i slutningen af et tekst dokument og holder slet knappen inde så den sletter fra slut til start men bare hvor den sletter omvendt fra start til slut
+        System.out.print("\n\n");
         Path tests = Paths.get("tests");
         // get all folders under the tests folder
         ArrayList<Path> weeks = new ArrayList<>();
