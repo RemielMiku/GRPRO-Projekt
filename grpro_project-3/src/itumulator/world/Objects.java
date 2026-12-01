@@ -1,11 +1,14 @@
 package itumulator.world;
+import itumulator.simulator.Actor;
 
-public abstract class Objects {
+public class Objects implements Actor{
     int age;
     int maxAge;
     boolean isAlive = true;
+    Location location;
 
-    public abstract int getAge();
-    public abstract Location getLocation();
-
+    public int getAge() {
+        return age;
+    }
+    public void act(World world){}
 }

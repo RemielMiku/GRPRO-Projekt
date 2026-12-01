@@ -3,9 +3,8 @@ package itumulator.world;
 import java.awt.Color;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
-import itumulator.simulator.Actor;
 
-public class Bush implements Actor , NonBlocking, DynamicDisplayInformationProvider{
+public class Bush extends Organism implements DynamicDisplayInformationProvider{
     int regrowtime = 3;
     int counter = 0;
     Boolean berries = true;

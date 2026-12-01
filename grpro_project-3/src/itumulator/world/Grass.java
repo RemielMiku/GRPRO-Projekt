@@ -1,9 +1,8 @@
 package itumulator.world;
-import itumulator.simulator.*;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Grass implements Actor, NonBlocking {
+public class Grass extends Organism implements NonBlocking{
     public Location location;
     World world;
     double spreadRate;
