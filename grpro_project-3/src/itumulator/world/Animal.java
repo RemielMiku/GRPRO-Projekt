@@ -1,8 +1,9 @@
 package itumulator.world;
 import java.util.*;
-import itumulator.simulator.Actor;
+import itumulator.display.animation.AnimationFactory;
 
-public abstract class Animal implements Actor{
+
+public abstract class Animal extends Objects{
     int maxHealth;
     int CurrentHealth;
 
@@ -21,6 +22,10 @@ public abstract class Animal implements Actor{
     int searchRadius;
     
     int daysWithoutFood;
+
+    Animal child;
+
+    Home newHome;
 
     Random r = new Random();
 
@@ -73,15 +78,16 @@ public abstract class Animal implements Actor{
         return age >= adultAge && age < oldAge && reproduceTimer <= 0 && sameAnimal(this) && animal != this;
     }   
 
-    private Animal findOtherSameAnimal(World world) {
+    public Animal findOtherSameAnimal(World world){ {
         Location thisLocation = world.getLocation(this);
         for(Location loc : world.getSurroundingTiles(thisLocation)) {
-            Object animal = world.getTile(loc);
+            Object otherAnimal = world.getTile(loc);
             if(canReproduce(this)) {
-                return (Animal) animal;
+                return (Animal) otherAnimal;
             }
         }
         return null;
+    }
     }
 
     public boolean newChild (World world){
@@ -92,17 +98,19 @@ public abstract class Animal implements Actor{
         for (int i = 0; i < kidsAmount && !list.isEmpty() ; i++) {
             int index = r.nextInt(list.size());
             Location place = list.remove(index);
-            world.setTile(place, new );
+            world.setTile(place, child);
             born = true;
         }
+
         return born;
     }
 
-    public void eat(World world) {
+    public void eat(World world, Animal animal) {
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
         int Dist = Integer.MAX_VALUE;
-        for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
+        if (this instanceof Bunny) {
+            for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
             if(world.getNonBlocking(loc) instanceof Grass && world.isTileEmpty(loc)){
                 int dis = distanceCalc(nowLocation, loc);
                 if (dis < Dist) {
@@ -110,6 +118,7 @@ public abstract class Animal implements Actor{
                 Dist = dis;
                 }
             }
+        }
         }
         if (eatLocation != null) {
            Object grass = world.getNonBlocking(eatLocation);
@@ -120,34 +129,33 @@ public abstract class Animal implements Actor{
         }
     }
 
-
     public void sleep(World world){
         Location nowLocation = world.getLocation(this);
-        if (hole == null){
-             hole = findHole(world, nowLocation);
-            if (hole == null && !dig(world, nowLocation)){
-                move(world);
+        if (home == null){
+             home = findHome(world, nowLocation);
+            if (home == null && !dig(world, nowLocation)){
+                Move(world);
                 return;
             }
         }
-        Location holeLocation = world.getLocation(hole);
-        if (distanceCalc(nowLocation, holeLocation) <= 1){
+        Location homeLocation = world.getLocation(home);
+        if (distanceCalc(nowLocation, homeLocation) <= 1){
             world.remove(this);
         } else {
-            goFromHereToHere(world, nowLocation, holeLocation);
+            goFromHereToHere(world, nowLocation, homeLocation);
         }
     }
 
-    public boolean getUpBro(World world){
-        if (hole == null){
+    public boolean getUp(World world){
+        if (home == null){
             return false;
         }
 
-        Location holeLocation = world.getLocation(hole);
+        Location homeLocation = world.getLocation(home);
 
-        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
-        if (world.isTileEmpty(holeLocation)) {
-            available.add(holeLocation);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(homeLocation));
+        if (world.isTileEmpty(homeLocation)) {
+            available.add(homeLocation);
         }
         if (available.isEmpty()){
             return false;
@@ -156,13 +164,13 @@ public abstract class Animal implements Actor{
         return true;
     }
 
-    public Hole findHole(World world, Location location){
-        Hole h = null;
+    public Home findHome(World world, Location location){
+        Home h = null;
         int distance = Integer.MAX_VALUE;
         for (Location loc : world.getSurroundingTiles(location, searchRadius)){
             Object tile = world.getNonBlocking(loc);
-            if (tile instanceof Hole && distanceCalc(location, loc) < distance){
-                h = (Hole) tile;
+            if (tile instanceof Home && distanceCalc(location, loc) < distance){
+                h = (Home) tile;
                 distance = distanceCalc(location, loc);
             }
         }
@@ -173,9 +181,9 @@ public abstract class Animal implements Actor{
         if (world.containsNonBlocking(location)){
             return false;
         } else {
-            Hole h = new Hole();
+            Home h = newHome;
             world.setTile(location, h);
-            this.hole = h;
+            this.home = h;
             return true;
         }
     }
