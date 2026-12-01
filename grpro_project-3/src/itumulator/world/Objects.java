@@ -1,7 +1,7 @@
 package itumulator.world;
 import itumulator.simulator.Actor;
 
-public class Objects implements Actor{
+public abstract class Objects implements Actor{
     int age;
     int maxAge;
     boolean isAlive = true;
