@@ -32,7 +32,7 @@ public class WolfPack {
         Wolf best = null;
         int Min = Integer.MAX_VALUE;
         for (Wolf i : packMembers) {
-            if (i != hehe & world.isOnTile(i)) {
+            if (i != hehe && world.isOnTile(i)) {
                 Location y = world.getLocation(i);
                 int Distance = Math.max(Math.abs(here.getX() - y.getX()), Math.abs(here.getY() - y.getY()));
                 if (Distance < Min) {
@@ -40,11 +40,7 @@ public class WolfPack {
                     Min = Distance;
                 }
             }
-
         }
         return best;
     }
-
-
-
 }
