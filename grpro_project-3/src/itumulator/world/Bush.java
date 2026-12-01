@@ -8,34 +8,34 @@ import itumulator.simulator.Actor;
 public class Bush implements Actor , NonBlocking, DynamicDisplayInformationProvider{
     int regrowtime = 3;
     int counter = 0;
-    Boolean hasBerries = true;
+    Boolean Berries = true;
     
     boolean hasBerries() {
-        return hasBerries;
+        return Berries;
     }
 
     public int pick() {
-        if (!hasBerries) {
+        if (!Berries) {
             return 0;
         }
-        hasBerries = false;
+        Berries = false;
         counter = regrowtime;
         return 1;
 
     }
     @Override 
     public void act(World world) {
-        if (!hasBerries && world.getCurrentTime() % World.getTotalDayDuration() == 0) {
+        if (!Berries && world.getCurrentTime() % World.getTotalDayDuration() == 0) {
             counter--;
             if (counter <= 0) {
-                hasBerries = true;
+                Berries = true;
             }
         }
     }
 
     @Override
     public DisplayInformation getInformation() {
-        if (hasBerries) {
+        if (Berries) {
             return new DisplayInformation(Color.blue, "bush-berries");
         }
         return new DisplayInformation(Color.green, "bush");

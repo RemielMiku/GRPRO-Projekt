@@ -138,12 +138,12 @@ public class FileHandler {
             world.setTile(loc, new Bunny());
         } else if (type.equals("burrow")) {
             world.setTile(loc, new Burrow());
-        } //else if (type.equals("berry")) {
-            // world.setTile(loc, new BerryBush());
-        // }
+        } else if (type.equals("berry")) {
+            world.setTile(loc, new Bush());
+        }
     }
 
-    // Placere i folk :P
+    // Placere i flok
     /*
     private void placePack(World world, int amount) {
         if (amount <= 0) {
