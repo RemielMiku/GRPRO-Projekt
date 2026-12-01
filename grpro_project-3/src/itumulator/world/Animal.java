@@ -109,7 +109,7 @@ public abstract class Animal extends Objects{
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
         int Dist = Integer.MAX_VALUE;
-        if (this instanceof Bunny) {
+        if (this.getClass() == Bunny.class) {
             for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
             if(world.getNonBlocking(loc) instanceof Grass && world.isTileEmpty(loc)){
                 int dis = distanceCalc(nowLocation, loc);
