@@ -1,5 +1,5 @@
 package itumulator.world;
 
-public class Burrow implements NonBlocking {
+public class Burrow extends Home implements NonBlocking {
     
 }
