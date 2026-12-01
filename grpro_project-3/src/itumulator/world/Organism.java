@@ -1,6 +1,6 @@
 package itumulator.world;
 
-public class Organism extends Objects{
+public class Organism extends Object{
     Location location;
 
     public int getAge() {
