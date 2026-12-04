@@ -6,9 +6,11 @@ import java.awt.*;
 
 public class Carcass extends Objects implements DynamicDisplayInformationProvider {
     String size = "big";
+    boolean infected;
 
-    public Carcass(String size){
+    public Carcass(String size, boolean infected){
         this.size = size;
+        this.infected = infected;
         age = 0;
         if (size.equals("big")) {
             maxAge = 20;
@@ -22,9 +24,17 @@ public class Carcass extends Objects implements DynamicDisplayInformationProvide
     @Override 
     public DisplayInformation getInformation(){
         if (size.equals("big")){
-            return new DisplayInformation(Color.orange, "carcass");
+            if (infected){
+                return new DisplayInformation(Color.orange, "carcass-fungus");
+            } else {
+                return new DisplayInformation(Color.orange, "carcass");
+            }
         } else {
-            return new DisplayInformation(Color.orange, "carcass-small");
+            if (infected){
+                return new DisplayInformation(Color.orange, "carcass-small-fungus");
+            } else {
+                return new DisplayInformation(Color.orange, "carcass-small");
+            }
         }
     }
 

@@ -140,7 +140,7 @@ public class FileHandler {
         } else if (type.equals("berry")) {
             world.setTile(loc, new Bush());
         } else if (type.toLowerCase().equals("carcass")) {
-            world.setTile(loc, new Carcass("big"));
+            world.setTile(loc, new Carcass("big", false));
         }
     }
 
