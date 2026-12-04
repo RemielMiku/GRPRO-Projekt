@@ -1,5 +1,4 @@
 import itumulator.world.*;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -140,6 +139,8 @@ public class FileHandler {
             world.setTile(loc, new Burrow());
         } else if (type.equals("berry")) {
             world.setTile(loc, new Bush());
+        } else if (type.toLowerCase().equals("carcass")) {
+            world.setTile(loc, new Carcass("big"));
         }
     }
 
