@@ -4,7 +4,7 @@ import java.util.*;
 
 public abstract class Animal extends Objects{
     int maxHealth;
-    int CurrentHealth;
+    int currentHealth;
 
     Home home;
     Home newHome;

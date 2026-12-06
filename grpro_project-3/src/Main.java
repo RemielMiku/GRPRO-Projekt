@@ -91,6 +91,8 @@ public class Main {
         // implements rabbit.png to Bunny class
         DisplayInformation bunny = new DisplayInformation(Color.white, "rabbit-large");
         program.setDisplayInformation(Bunny.class, bunny);
+        DisplayInformation bear = new DisplayInformation(Color.white, "bear");
+        program.setDisplayInformation(Bear.class, bear);
 
         /* ///// manually add Burrow and bunny /////
         Location burrowLocation = new Location(rand.nextInt(size), rand.nextInt(size));

@@ -1,5 +1,5 @@
 package itumulator.world;
-public class Wolf extends Animal {
+public class Wolf{
    // Idk yet
 
 

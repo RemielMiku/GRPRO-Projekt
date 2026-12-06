@@ -15,7 +15,7 @@ public class Carcass extends Animal{
         } else {
             maxHealth = 60;
         }
-        CurrentHealth = maxHealth;
+        currentHealth = maxHealth;
     }
 
     public boolean isInfected(){
@@ -27,7 +27,7 @@ public class Carcass extends Animal{
     }
 
     public void bite(int biteSize){
-        CurrentHealth -= biteSize;
+        currentHealth -= biteSize;
     }
 
     @Override 
@@ -54,12 +54,12 @@ public class Carcass extends Animal{
 
     @Override
     public void act(World world) {
-        CurrentHealth--;
+        currentHealth--;
         if (infected){
-            CurrentHealth--;
+            currentHealth--;
         }
 
-        if (CurrentHealth <= 0){
+        if (currentHealth <= 0){
             if (infected){
                 Location loc = world.getLocation(this);
                 if (world.containsNonBlocking(loc)){

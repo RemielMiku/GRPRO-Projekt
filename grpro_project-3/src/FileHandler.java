@@ -120,10 +120,6 @@ public class FileHandler {
         for (Enteries e : entries) {
             if (e.type.equals("wolf")) {
                 // hvordan man placeret en folk (PlaceFolk????(world, e.amount);
-            } else if (e.type.equals("bear")) {
-                // for (int i = 0; i < e.amount; i++) {
-                   //  Placer en bjørn(world, e.coordinate);
-                // } Det samme med Bear senere :P
             } else {
                 for (int i = 0; i < e.amount; i++) {
                     placeSingle(world, e.type, e.infected);
@@ -150,6 +146,8 @@ public class FileHandler {
             world.setTile(loc, new Carcass(r.nextBoolean(), infected));
         } else if (type.equals("fungi")) {
             world.setTile(loc, new Fungus(r.nextBoolean()));
+        } else if (type.equals("bear")) {
+            world.setTile(loc, new Bear());
         }
     }
 

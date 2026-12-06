@@ -18,6 +18,9 @@ public class Bunny extends Animal{
         age = 0;
         daysWithoutFood = 0;
 
+        maxHealth = 40;
+        currentHealth = maxHealth;
+
         home = burrow;
         newHome = new Burrow();
     }
@@ -28,6 +31,12 @@ public class Bunny extends Animal{
             return new DisplayInformation(Color.white, "rabbit-large");
         } else {
             return new DisplayInformation(Color.white, "rabbit-small");
+        }
+    }
+
+    void die(){
+        if (currentHealth <= 0){
+            System.out.println("BUNNY IS DIED! U NUU!!");
         }
     }
 
