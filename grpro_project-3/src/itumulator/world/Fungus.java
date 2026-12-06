@@ -5,7 +5,7 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Fungus extends Organism implements DynamicDisplayInformationProvider, NonBlocking{
+public class Fungus extends Organism implements DynamicDisplayInformationProvider {
     boolean isBig;
     private int stepCounter;
     int spreadStep;
