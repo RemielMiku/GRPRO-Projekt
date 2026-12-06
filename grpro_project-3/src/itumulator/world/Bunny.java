@@ -1,5 +1,6 @@
 package itumulator.world;
-import java.util.*;
+import itumulator.executable.DisplayInformation;
+import java.awt.*;
 
 public class Bunny extends Animal{
 
@@ -9,21 +10,37 @@ public class Bunny extends Animal{
         kidsAmount = 2;
         reproduceTimer = 0;
         cooldown = 2;
-        maxAge = 10;
         adultAge = 2;
+        maxAge = 10;
         oldAge = 15;
         searchRadius = 5;
         chanceOfBaby = 50;
         age = 0;
         daysWithoutFood = 0;
-        child = new Bunny();
 
         home = burrow;
         newHome = new Burrow();
     }
 
     @Override
+    public DisplayInformation getInformation(){
+        if (!isChild){
+            return new DisplayInformation(Color.white, "rabbit-large");
+        } else {
+            return new DisplayInformation(Color.white, "rabbit-small");
+        }
+    }
+
+    @Override
+    public Animal createChild(){
+        return new Bunny();
+    }
+
+    @Override
     public void act(World world){
+        if (age>=adultAge){
+            isChild = false;
+        }
         if (world.getCurrentTime() % 20 == 0){
             daysWithoutFood++;
             age++;
@@ -33,7 +50,8 @@ public class Bunny extends Animal{
             } 
         }
         if (daysWithoutFood >= 3 || age >= maxAge) {
-            world.delete(this);
+            System.out.println("BUNNY IS DIED! U NUU!!");
+            die(world, false);
             return;
         }
         if (!world.isOnTile(this)) {
@@ -47,12 +65,11 @@ public class Bunny extends Animal{
             sleep(world);
             return;
         }
-        Move(world);
 
         if (daysWithoutFood >= 1) {
             eat(world, this);
         }
-        if(canReproduce(this) && r.nextInt(100) < chanceOfBaby) {
+        if(canReproduce() && r.nextInt(100) < chanceOfBaby) {
             Animal partner = findOtherSameAnimal(world);
             if (partner != null && newChild(world)) {
                 this.reproduceTimer = cooldown;
@@ -60,7 +77,7 @@ public class Bunny extends Animal{
             }
 
         }
-
-
+        
+        Move(world);
     }
 }

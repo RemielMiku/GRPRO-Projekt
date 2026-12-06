@@ -1,29 +1,38 @@
 package itumulator.world;
 
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.*;
 
-public class Carcass extends Objects implements DynamicDisplayInformationProvider {
-    String size = "big";
+public class Carcass extends Animal{
+    boolean isBig;
     boolean infected;
 
-    public Carcass(String size, boolean infected){
-        this.size = size;
+    public Carcass(boolean isBig, boolean infected){
+        this.isBig = isBig;
         this.infected = infected;
-        age = 0;
-        if (size.equals("big")) {
-            maxAge = 20;
-        } else if (size.equals("small")){
-            maxAge = 10;
+        if (isBig) {
+            maxHealth = 100;
         } else {
-            throw new IllegalArgumentException("Invalid size!");
+            maxHealth = 60;
         }
+        CurrentHealth = maxHealth;
+    }
+
+    public boolean isInfected(){
+        return infected;
+    }
+
+    public void infect(){
+        infected = true;
+    }
+
+    public void bite(int biteSize){
+        CurrentHealth -= biteSize;
     }
 
     @Override 
     public DisplayInformation getInformation(){
-        if (size.equals("big")){
+        if (isBig){
             if (infected){
                 return new DisplayInformation(Color.orange, "carcass-fungus");
             } else {
@@ -39,9 +48,25 @@ public class Carcass extends Objects implements DynamicDisplayInformationProvide
     }
 
     @Override
+    public Animal createChild(){
+        return new Carcass(false,false);
+    }
+
+    @Override
     public void act(World world) {
-        age++;
-        if (age>maxAge){
+        CurrentHealth--;
+        if (infected){
+            CurrentHealth--;
+        }
+
+        if (CurrentHealth <= 0){
+            if (infected){
+                Location loc = world.getLocation(this);
+                if (world.containsNonBlocking(loc)){
+                    world.delete(world.getNonBlocking(loc));
+                }
+                world.setTile(loc, new Fungus(isBig));
+            }
             world.delete(this);
             return;
         }

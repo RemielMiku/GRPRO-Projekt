@@ -1,9 +1,9 @@
 package itumulator.world;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import java.util.*;
-import itumulator.display.animation.AnimationFactory;
 
 
-public abstract class Animal extends Objects{
+public abstract class Animal extends Objects implements DynamicDisplayInformationProvider{
     int maxHealth;
     int CurrentHealth;
 
@@ -13,6 +13,7 @@ public abstract class Animal extends Objects{
     int maxAge;
     int adultAge;
     int oldAge;
+    boolean isChild;
 
     int reproduceChance;
     int kidsAmount;
@@ -28,6 +29,8 @@ public abstract class Animal extends Objects{
     Home newHome;
 
     Random r = new Random();
+
+    public abstract Animal createChild();
 
     @Override
     public void act(World world){
@@ -74,20 +77,23 @@ public abstract class Animal extends Objects{
         return (int) Math.sqrt(dx * dx + dy * dy);
     }
 
-    boolean canReproduce(Animal animal) {
-        return age >= adultAge && age < oldAge && reproduceTimer <= 0 && sameAnimal(this) && animal != this;
+    boolean canReproduce() {
+        return age >= adultAge && age < oldAge && reproduceTimer <= 0;
     }   
 
-    public Animal findOtherSameAnimal(World world){ {
+    public Animal findOtherSameAnimal(World world){
         Location thisLocation = world.getLocation(this);
         for(Location loc : world.getSurroundingTiles(thisLocation)) {
             Object otherAnimal = world.getTile(loc);
-            if(canReproduce(this)) {
-                return (Animal) otherAnimal;
+            if (otherAnimal instanceof Animal) {
+                Animal partner = (Animal) otherAnimal;
+                if (sameAnimal(partner) &&
+                    partner.canReproduce()) {
+                    return partner;
+                }
             }
         }
         return null;
-    }
     }
 
     public boolean newChild (World world){
@@ -98,7 +104,11 @@ public abstract class Animal extends Objects{
         for (int i = 0; i < kidsAmount && !list.isEmpty() ; i++) {
             int index = r.nextInt(list.size());
             Location place = list.remove(index);
-            world.setTile(place, child);
+            
+            Animal baby = createChild();
+            baby.isChild = true;
+
+            world.setTile(place, baby);
             born = true;
         }
 
@@ -203,6 +213,45 @@ public abstract class Animal extends Objects{
         if (test != null){
             world.move(this, test);
         }
+    }
+
+    private Location findFreeTileNear(World world, Home origin, int maxRadius) {
+        Location center = world.getLocation(origin);
+
+        if (world.isTileEmpty(center)){
+            return center;
+        }
+
+        for (int radius = 1; radius <= maxRadius; radius++) {
+            List<Location> free = new ArrayList<>();
+            for (Location l : world.getSurroundingTiles(center, radius)) {
+                if (world.isTileEmpty(l)) free.add(l);
+            }
+            if (!free.isEmpty()) return free.get(r.nextInt(free.size()));
+        }
+        return null;
+    }
+
+    public void die(World world, boolean isBig){
+        Location deathLocation;
+
+        if (world.isOnTile(this)){
+            deathLocation = world.getLocation(this);
+            world.remove(this);
+        } else {
+            deathLocation = findFreeTileNear(world, home, 3);
+        }
+
+        if (deathLocation != null){
+             if (!isChild){
+                world.setTile(deathLocation, new Carcass(isBig, false));
+            } else {
+                world.setTile(deathLocation, new Carcass(false, false));
+            }
+        } else {
+            System.out.println("No room for carcass");   // temporary
+        }
+        world.delete(this);    
     }
 
 }

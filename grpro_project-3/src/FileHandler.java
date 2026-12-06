@@ -15,7 +15,9 @@ public class FileHandler {
     public FileHandler(Path file) throws IOException {
         List<String> lines = new ArrayList<>();
         for (String line : Files.readAllLines(file)) {
+            if (!line.trim().isEmpty()){
                 lines.add(line.trim());
+            }
         }
         size = Integer.parseInt(lines.get(0));
         
@@ -28,17 +30,26 @@ public class FileHandler {
     private Enteries parseLine(String line) {
         String[] parts = line.split("\\s+");
         String type = parts[0];
-        int amount = parseAmount(parts[1]);
+        int index = 1;
+
+        boolean infected = false;
+        if (!Character.isDigit(parts[index].charAt(0))){
+            infected = parts[index].equalsIgnoreCase("fungi");
+            index++;
+        }
+
+        int amount = parseAmount(parts[index]);
+        index++;
 
         Location coordinate = null;
-        if (parts.length > 2) {
+        if (parts.length > index) {
             String rest = "";
-            for (int i = 2; i < parts.length; i++) {
+            for (int i = index; i < parts.length; i++) {
                 rest = rest + parts[i];
             }
             coordinate = parseCoordinate(rest);
         }
-        return new Enteries(type, amount, coordinate);
+        return new Enteries(type, amount, coordinate, infected);
     }
 
     // Giver tallet, hvis et interval bliver det et random tal imellem
@@ -85,10 +96,6 @@ public class FileHandler {
         return amountOf(type) > 0;
     }
 
-
-
-
-
     // Placering i verden.
     private Location randomFreeLocation(World world, boolean nonBlocking, String type) {
         List<Location> free = new ArrayList<>();
@@ -109,7 +116,6 @@ public class FileHandler {
         return free.get(r.nextInt(free.size()));
     }
 
-
     public void populate(World world) {
         for (Enteries e : entries) {
             if (e.type.equals("wolf")) {
@@ -120,16 +126,17 @@ public class FileHandler {
                 // } Det samme med Bear senere :P
             } else {
                 for (int i = 0; i < e.amount; i++) {
-                    placeSingle(world, e.type);
+                    placeSingle(world, e.type, e.infected);
                 }
             }
         }
     }
+    
     // Placere hvis det ikke er i folk / Grupper --> :))
-    private void placeSingle(World world, String type) {
+    private void placeSingle(World world, String type, boolean infected) {
         // kaniner blokerer som den eneste og ikke placeres i pakker , alt andet her er nonblocking
-        boolean nonBlocking = !type.equals("rabbit");
-        Location loc = randomFreeLocation(world, nonBlocking, type);
+        boolean blocking = type.equals("rabbit") || type.equals("carcass") || type.equals("wolf") || type.equals("bear");
+        Location loc = randomFreeLocation(world, !blocking, type);
 
         if (type.equals("grass")) {
             world.setTile(loc, new Grass(world, loc, r.nextDouble(0.1, 1.0)));
@@ -139,8 +146,10 @@ public class FileHandler {
             world.setTile(loc, new Burrow());
         } else if (type.equals("berry")) {
             world.setTile(loc, new Bush());
-        } else if (type.toLowerCase().equals("carcass")) {
-            world.setTile(loc, new Carcass("big", false));
+        } else if (type.equals("carcass")) {
+            world.setTile(loc, new Carcass(r.nextBoolean(), infected));
+        } else if (type.equals("fungi")) {
+            world.setTile(loc, new Fungus(r.nextBoolean()));
         }
     }
 

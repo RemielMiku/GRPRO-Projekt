@@ -1,0 +1,6 @@
+8
+grass 2
+rabbit 4
+carcass 5
+fungi 5
+Carcass fungi 5
