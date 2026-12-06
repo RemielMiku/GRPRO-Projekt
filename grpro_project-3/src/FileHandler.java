@@ -119,7 +119,7 @@ public class FileHandler {
     public void populate(World world) {
         for (Enteries e : entries) {
             if (e.type.equals("wolf")) {
-                // hvordan man placeret en folk (PlaceFolk????(world, e.amount);
+                placePack(world, e.amount);
             } else if (e.type.equals("bear")) {
                 // for (int i = 0; i < e.amount; i++) {
                    //  Placer en bjørn(world, e.coordinate);
@@ -148,26 +148,25 @@ public class FileHandler {
             world.setTile(loc, new Bush());
         } else if (type.equals("carcass")) {
             world.setTile(loc, new Carcass(r.nextBoolean(), infected));
-        } else if (type.equals("fungi")) {
-            world.setTile(loc, new Fungus(r.nextBoolean()));
-        }
+        } // else if (type.equals("fungi")) {
+           //  world.setTile(loc, new Fungus(r.nextBoolean()));
+        // }
     }
 
     // Placere i flok
-    /*
+    
     private void placePack(World world, int amount) {
         if (amount <= 0) {
             return;
         }
-        Pack pack = new Pack();
+        WolfPack pack = new WolfPack();
         Location last = randomFreeLocation(world, false, "wolf");
         world.setTile(last, new Wolf(pack));
         for (int i = 1; i < amount; i++) {
-            last = nearbyFreeLocation(world, last, 2, "wolf");
+            last = CloseFreeLocation(world, last, 2, "wolf");
             world.setTile(last, new Wolf(pack));
         }
     }
-    */
 
     // Placere bjørne med deres fucked teritorium
     /*
@@ -183,5 +182,18 @@ public class FileHandler {
         world.setTile(spot, new Bear(center));
     }
     */
+    // Finds a nearby free location within a given radius, or returns a random free location if none are found.
+    private Location CloseFreeLocation(World world, Location around, int radius, String type) {
+        List<Location> Closeby = new ArrayList<>();
+        for (Location l : world.getSurroundingTiles(around, radius)) {
+            if (world.isTileEmpty(l)) {
+                Closeby.add(l);
+            }
+        }
+        if (Closeby.isEmpty()) {
+            return randomFreeLocation(world, false, type);
+        }
+        return Closeby.get(r.nextInt(Closeby.size()));
+    }
 }
 
