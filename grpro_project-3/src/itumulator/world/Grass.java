@@ -1,15 +1,22 @@
 package itumulator.world;
 import java.util.ArrayList;
 
+import itumulator.executable.DisplayInformation;
+
 public class Grass extends Organism{
     double spreadRate;
     private int stepCounter;
 
     public Grass(World world, Location location, double spreadRate) {
-        this.world = world;
         this.location = location;
         this.spreadRate = spreadRate;
     }
+
+    @Override
+    public DisplayInformation getInformation(){
+        return new DisplayInformation(java.awt.Color.green, "grass");
+    }
+
 
     @Override
     public void act(World world){

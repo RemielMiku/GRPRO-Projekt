@@ -1,11 +1,10 @@
 package itumulator.world;
 
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Fungus extends Organism implements DynamicDisplayInformationProvider {
+public class Fungus extends Organism {
     boolean isBig;
     private int stepCounter;
     int spreadStep;
@@ -56,6 +55,5 @@ public class Fungus extends Organism implements DynamicDisplayInformationProvide
         }
 
     }
-
 
 }

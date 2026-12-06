@@ -1,16 +1,14 @@
 package itumulator.world;
-import itumulator.executable.DynamicDisplayInformationProvider;
 import java.util.*;
 
 
-public abstract class Animal extends Objects implements DynamicDisplayInformationProvider{
+public abstract class Animal extends Objects{
     int maxHealth;
     int CurrentHealth;
 
     Home home;
+    Home newHome;
 
-    int age;
-    int maxAge;
     int adultAge;
     int oldAge;
     boolean isChild;
@@ -26,10 +24,6 @@ public abstract class Animal extends Objects implements DynamicDisplayInformatio
 
     Animal child;
 
-    Home newHome;
-
-    Random r = new Random();
-
     public abstract Animal createChild();
 
     @Override
@@ -39,10 +33,6 @@ public abstract class Animal extends Objects implements DynamicDisplayInformatio
 
     public Object returnClass(){
         return this.getClass();
-    }
-
-    public int getAge() {
-        return age;
     }
 
      public Home getHome(){

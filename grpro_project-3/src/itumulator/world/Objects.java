@@ -1,8 +1,9 @@
 package itumulator.world;
 import itumulator.simulator.Actor;
 import java.util.*;
+import itumulator.executable.DynamicDisplayInformationProvider;
 
-public abstract class Objects implements Actor{
+public abstract class Objects implements Actor, DynamicDisplayInformationProvider{
     int age;
     int maxAge;
     boolean isAlive = true;

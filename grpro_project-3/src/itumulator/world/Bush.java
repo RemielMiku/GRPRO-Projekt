@@ -2,12 +2,13 @@ package itumulator.world;
 
 import java.awt.Color;
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
 
-public class Bush extends Organism implements DynamicDisplayInformationProvider{
+public class Bush extends Organism{
     int regrowtime = 3;
     int counter = 0;
     Boolean berries = true;
+
+    
     
     boolean Berries() {
         return berries;
