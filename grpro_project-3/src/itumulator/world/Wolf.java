@@ -15,7 +15,7 @@ public class Wolf extends Animal {
        maxAge = 40;
        adultAge = 5;
        oldAge = 25;
-       isChild = true;
+       isChild = false;
        kidsAmount = 1;
        chanceOfBaby = 40;
    }
