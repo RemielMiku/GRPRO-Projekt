@@ -22,6 +22,7 @@ public abstract class Animal extends Objects{
     
     int daysWithoutFood;
     int maxDaysWithoutFood;
+    boolean isBig;
 
     Animal child;
     boolean isSleeping;
@@ -47,10 +48,6 @@ public abstract class Animal extends Objects{
 
     public void setHole(Home home){
         this.home = home;
-    }
-
-    public void getHomeLocation(World world, Location location){
-        this.home = (Home) world.getNonBlocking(location);
     }
 
     public boolean sameAnimal(Animal animal){
@@ -232,7 +229,19 @@ public abstract class Animal extends Objects{
         return null;
     }
 
-    public void die(World world, boolean isBig){
+    public void healthCheck(World world){
+        if (currentHealth <= 0){
+            createCarcass(world, isBig);
+        }
+        if (daysWithoutFood >= maxDaysWithoutFood){
+            createCarcass(world, isBig);
+        }
+        if (age >= maxAge ){
+            createCarcass(world, isBig);
+        }
+    }
+
+    public void createCarcass(World world, boolean isBig){
         Location deathLocation;
 
         if (world.isOnTile(this)){

@@ -23,6 +23,8 @@ public class Bunny extends Animal{
 
         home = burrow;
         newHome = new Burrow();
+
+        isBig = false;
     }
 
     @Override
@@ -31,12 +33,6 @@ public class Bunny extends Animal{
             return new DisplayInformation(Color.white, "rabbit-large");
         } else {
             return new DisplayInformation(Color.white, "rabbit-small");
-        }
-    }
-
-    void die(){
-        if (currentHealth <= 0){
-            System.out.println("BUNNY IS DIED! U NUU!!");
         }
     }
 
