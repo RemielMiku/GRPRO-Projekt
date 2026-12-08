@@ -207,6 +207,9 @@ public class Wolf extends Animal {
     }
     
       public void die(World world, boolean isBig) {
+         Location here = world.getLocation(this);
          pack.removeFromPack(this);
+         world.delete(this);
+
     }
 }
