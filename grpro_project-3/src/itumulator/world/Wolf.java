@@ -182,7 +182,7 @@ public class Wolf extends Animal {
         }
         Location here = world.getLocation(this);
 
-        if (pack.thisDen == null) {
+        if (pack.thisDen == null|| !world.isOnTile(pack.thisDen)) {
             if (world.containsNonBlocking(here)) {
                 Move(world);
                 return;
@@ -194,7 +194,12 @@ public class Wolf extends Animal {
         
         home = pack.thisDen;
 
+        if (!world.isOnTile(home)) {
+            return;
+        } 
+
         Location denLocation = world.getLocation(home);
+        
         if (distanceCalc(here, denLocation) <= 1) {
             world.remove(this);
         } else {
