@@ -3,7 +3,7 @@ package itumulator.world;
 import java.awt.Color;
 import itumulator.executable.DisplayInformation;
 
-public class Bush extends Organism{
+public class Bush extends Organism implements Food {
     int regrowtime = 3;
     int counter = 0;
     Boolean berries = true;

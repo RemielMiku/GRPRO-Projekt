@@ -26,8 +26,6 @@ public abstract class Animal extends Objects{
     Animal child;
     boolean isSleeping;
 
-    Object food;
-
     public abstract Animal createChild();
 
     @Override
@@ -109,12 +107,19 @@ public abstract class Animal extends Objects{
         return born;
     }
 
+    public boolean eatable(Food food) {
+        if (food instanceof Food) {
+            return true;
+        }
+        return false;
+    }
+
     public void eat(World world, Animal animal) {
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
         int Dist = Integer.MAX_VALUE;
         for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
-            if(world.getNonBlocking(loc) instanceof food && world.isTileEmpty(loc)){
+            if(world.getNonBlocking(loc) instanceof Food && eatable((Food) world.getNonBlocking(loc)) && world.isTileEmpty(loc)){
                 int dis = distanceCalc(nowLocation, loc);
                 if (dis < Dist) {
                 eatLocation = loc;

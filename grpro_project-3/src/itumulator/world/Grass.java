@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 import itumulator.executable.DisplayInformation;
 
-public class Grass extends Organism{
+public class Grass extends Organism implements Food {
     double spreadRate;
     private int stepCounter;
 

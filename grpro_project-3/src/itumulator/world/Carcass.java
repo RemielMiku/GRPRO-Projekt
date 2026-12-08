@@ -3,7 +3,7 @@ package itumulator.world;
 import itumulator.executable.DisplayInformation;
 import java.awt.*;
 
-public class Carcass extends Animal{
+public class Carcass extends Animal implements Food {
     boolean isBig;
     boolean infected;
 
