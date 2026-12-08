@@ -9,27 +9,44 @@ public class Bunny extends Animal{
     public Bunny() {
         kidsAmount = 2;
         reproduceTimer = 0;
-        cooldown = 2;
+        cooldown = 4;
         adultAge = 2;
-        maxAge = 10;
         oldAge = 15;
         searchRadius = 5;
-        chanceOfBaby = 50;
+        chanceOfBaby = 25;
         age = 0;
+
         daysWithoutFood = 0;
+        maxDaysWithoutFood = 3;
 
         maxHealth = 40;
         currentHealth = maxHealth;
 
-        home = burrow;
-        newHome = new Burrow();
-
         isBig = false;
+        isSleeping = false;
     }
 
     @Override
-    public void act(World world){
-        super.act(world);
+    public Home createHome(){
+        return new Burrow();
+    }
+
+    @Override
+    public boolean canUseHome(Home h){
+        return h instanceof Burrow;
+    }
+
+    @Override 
+    public boolean eatable(Food food) {
+        if (food instanceof Grass) {
+            return true;
+        } 
+        return false;
+    }
+
+    @Override
+    public Animal createChild(){
+        return new Bunny();
     }
 
     @Override
@@ -40,10 +57,4 @@ public class Bunny extends Animal{
             return new DisplayInformation(Color.white, "rabbit-small");
         }
     }
-
-    @Override
-    public Animal createChild(){
-        return new Bunny();
-    }
-
 }
