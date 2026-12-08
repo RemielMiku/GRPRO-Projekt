@@ -12,7 +12,9 @@ public class Bear extends Animal {
     private Location territory;
     int territorySize;
     
-public Bear() {
+public Bear(Location territory) {
+        this.territory = territory;
+
         adultAge = 10;
         isChild = false;
 
@@ -27,16 +29,14 @@ public Bear() {
         chanceOfBaby = 50;
         daysWithoutFood = 0;
 
-        territorySize = 5;
+        territorySize = 3;
     }
+
+    
 
     @Override
     public Animal createChild(){
-        return new Bear();
-    }
-
-    public Bear(Location territory) {
-        this.territory = territory;
+        return new Bear(territory);
     }
 
     public Location getTerritory() {
@@ -51,11 +51,16 @@ public Bear() {
     }
     
     public void moveInsideTerritory(World world) {
-        Set<Location> destinations = world.getEmptySurroundingTiles();
-        List<Location> validLocations = new ArrayList<>(destinations);
+        if (!world.isOnTile(this)) {
+            return;
+        }
+        Location here = world.getLocation(this);
+
+        Set<Location> destinations = world.getEmptySurroundingTiles(here);
+        List<Location> validLocations = new ArrayList<>();
 
         for (Location loc : destinations) {
-                if (isInsideTerritory(loc)) {
+                if (world.isTileEmpty(loc) && isInsideTerritory(loc)) {
                     validLocations.add(loc);
                 }   
         }
@@ -65,9 +70,7 @@ public Bear() {
         }  
 
         Location destination = validLocations.get(r.nextInt(validLocations.size()));
-       if (isInsideTerritory(destination)) {
-            world.move(this, destination);
-        }
+        world.move(this, destination);
     }
 
     public void animalInsideTerritory(World world) {
@@ -114,20 +117,24 @@ public Bear() {
 
     @Override
     public void act(World world) {
+        if (territory == null || !world.isOnTile(this)) {
+            return;
+        }
         if (age>=adultAge){
             isChild = false;    
         }
         if (!isSleeping) {
             moveInsideTerritory(world);
+            animalInsideTerritory(world);
         }
          if (world.getCurrentTime() % 20 == 0){
             daysWithoutFood++;
             age++;
-            if (reproduceTimer > 0) {
-                reproduceTimer--;
-
+                    if (reproduceTimer > 0) {
+                        reproduceTimer--;
             } 
         }
+
         if(isHunting == true) {
             hunt(world);
         }
