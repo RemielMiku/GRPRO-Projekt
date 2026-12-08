@@ -9,6 +9,7 @@ public class Bear extends Canivore {
     int territorySize;
     int napTimer;
     int napLength = 20;
+    int huntRadius;
     
 public Bear(Location territory) {
 
@@ -24,12 +25,13 @@ public Bear(Location territory) {
         cooldown = 2;
         chanceOfBaby = 50;
         searchRadius = 5;
+        huntRadius = 15;
 
         maxHealth = 100;
         currentHealth = maxHealth;
 
         daysWithoutFood = 0;
-        maxDaysWithoutFood = 3;
+        maxDaysWithoutFood = 7;
 
         napTimer = 0;
 
@@ -47,6 +49,10 @@ public Bear(Location territory) {
     public Location getTerritory() {
         return territory;
     }
+
+    private boolean isVeryHungry() {
+    return daysWithoutFood >= maxDaysWithoutFood - 2;
+}
 
     private boolean isInsideTerritory(Location location) {
         int dx = location.getX() - territory.getX();
@@ -75,6 +81,11 @@ public Bear(Location territory) {
 
     @Override
     public void moveAround(World world) {
+        if (isVeryHungry()) {
+            super.moveAround(world);   
+            return;
+        }
+
         Location now = world.getLocation(this);
 
         if (!isInsideTerritory(now)) {          
@@ -110,14 +121,48 @@ public Bear(Location territory) {
         }
     }
 
+    private boolean huntOutside(World world) {
+    Location here = world.getLocation(this);
+    Animal prey = null;
+    Location preyLoc = null;
+    int min = Integer.MAX_VALUE;
+
+    for (Location l : world.getSurroundingTiles(here, huntRadius)) {
+        if (world.getTile(l) instanceof Animal a && !sameAnimal(a)) {
+            int d = distanceCalc(here, l);
+            if (d < min) {
+                prey = a;
+                preyLoc = l;
+                min = d;
+            }
+        }
+    }
+    if (prey == null) {
+        return false;
+    }
+
+    if (min <= 1) {
+        prey.createCarcass(world, prey.isBig); 
+    } else {
+        goFromHereToHere(world, here, preyLoc);
+    }
+    return true;
+}
+
     private void bearRoutine(World world) {
         if (napTimer > 0) {
             isSleeping = true;
             napTimer--;  
             return;                                                   
         }
-
         isSleeping = false;
+
+        if (isVeryHungry()) {
+            if (eat(world) || huntOutside(world)) {
+                return;
+            }
+        }
+
         hunt(world);
         super.dayTimeActivity(world);  
     }

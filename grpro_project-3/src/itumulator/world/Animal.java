@@ -118,10 +118,9 @@ public abstract class Animal extends Objects{
             world.move(this, one);
     }
 
-     public int distanceCalc(Location a, Location b){
-        int dx = a.getX() - b.getX();
-        int dy = a.getY() - b.getY();
-        return (int) Math.sqrt(dx * dx + dy * dy);
+    public int distanceCalc(Location a, Location b){
+        return Math.max(Math.abs(a.getX() - b.getX()),
+                        Math.abs(a.getY() - b.getY()));
     }
 
     public void reproduce(World world, Animal partner){
@@ -177,33 +176,42 @@ public abstract class Animal extends Objects{
         world.delete(food);
     }
 
-
-
     public boolean eat(World world) {
-        Location nowLocation = world.getLocation(this);
-        Location eatLocation = null;
-        int Dist = Integer.MAX_VALUE;
-        for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
-            if(world.getNonBlocking(loc) instanceof Food && eatable((Food) world.getNonBlocking(loc)) && world.isTileEmpty(loc)){
-                int dis = distanceCalc(nowLocation, loc);
-                if (dis < Dist) {
+    Location nowLocation = world.getLocation(this);
+    Location eatLocation = null;
+    int Dist = Integer.MAX_VALUE;
+
+    for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
+        Object tile = world.getTile(loc);        
+        if (tile == null) {
+            tile = world.getNonBlocking(loc);   
+        }
+        if (tile instanceof Food f && eatable(f)) {
+            int dis = distanceCalc(nowLocation, loc);
+            if (dis < Dist) {
                 eatLocation = loc;
                 Dist = dis;
-                }
             }
         }
-        if (eatLocation == null) {
-            return false;              
+    }
+    if (eatLocation == null) {
+        return false;
+    }
+
+    if (distanceCalc(nowLocation, eatLocation) <= 1) {
+        Object food = world.getTile(eatLocation);
+        if (food == null) {
+            food = world.getNonBlocking(eatLocation);
         }
-        if (distanceCalc(nowLocation, eatLocation) <= 1) {
-                Object food = world.getNonBlocking(eatLocation);
-                world.move(this, eatLocation);
-                consume(world, food);
-                daysWithoutFood = 0;
-        } else {
-                goFromHereToHere(world, nowLocation, eatLocation);
+        consume(world, food);
+        if (world.isTileEmpty(eatLocation)) {
+            world.move(this, eatLocation);
         }
-        return true;
+        daysWithoutFood = 0;
+    } else {
+        goFromHereToHere(world, nowLocation, eatLocation);
+    }
+    return true;
     }
 
     public void sleep(World world){
@@ -225,7 +233,7 @@ public abstract class Animal extends Objects{
     }
 
     public boolean getUp(World world){
-        if (home == null){
+        if (home == null || !world.isOnTile(home)){
             return false;
         }
 
