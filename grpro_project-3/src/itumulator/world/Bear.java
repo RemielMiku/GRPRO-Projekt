@@ -8,6 +8,7 @@ public class Bear extends Canivore {
     private Location territory;
     int territorySize;
     int napTimer;
+    int napLength = 20;
     
 public Bear(Location territory) {
 
@@ -15,7 +16,7 @@ public Bear(Location territory) {
         territorySize = 3;
 
         adultAge = 10;
-        isChild = false;
+        isChild = true;
         oldAge = 20;
 
         kidsAmount = 2;
@@ -30,7 +31,7 @@ public Bear(Location territory) {
         daysWithoutFood = 0;
         maxDaysWithoutFood = 3;
 
-        napTimer = 20;
+        napTimer = 0;
 
         isBig = true;
         isSleeping = false;
@@ -56,18 +57,20 @@ public Bear(Location territory) {
 
     @Override
     public boolean eatable(Food food) {
-        return food instanceof Carcass || food instanceof Bush; 
+        if (food instanceof Bush bush){
+            return bush.Berries();
+        }
+        return food instanceof Carcass; 
     }
 
     @Override
     public void consume(World world, Object food) {
         if (food instanceof Bush bush) {
-            if (bush.berries){
-                bush.pick();  
-            }          
+            bush.pick(); 
         } else {
             world.delete(food);
         }
+        napTimer = napLength;
     }
 
     @Override
