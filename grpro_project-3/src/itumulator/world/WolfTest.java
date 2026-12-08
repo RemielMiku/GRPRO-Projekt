@@ -26,15 +26,6 @@ public class WolfTest {
         animal.act(w);
     }
 
-     private int Counter(Class<?> c) {
-        int n = 0;
-        for (Object o : w.getEntities().keySet()) {
-            if (c.isInstance(o)) {
-                n++;
-            }
-        }
-        return n;
-    }
     // Placerings test
     @Test
     public void PlacedAndBelongsToPack() {
