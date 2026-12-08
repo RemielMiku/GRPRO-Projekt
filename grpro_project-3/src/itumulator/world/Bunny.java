@@ -54,11 +54,6 @@ public class Bunny extends Animal{
 
             } 
         }
-        if (daysWithoutFood >= 3 || age >= maxAge) {
-            System.out.println("BUNNY IS DIED! U NUU!!");
-            die(world, false);
-            return;
-        }
         if (!world.isOnTile(this)) {
             if (world.isDay()) {
                 getUp(world);

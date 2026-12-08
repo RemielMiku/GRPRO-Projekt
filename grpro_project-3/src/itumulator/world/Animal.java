@@ -12,6 +12,7 @@ public abstract class Animal extends Objects{
     int adultAge;
     int oldAge;
     boolean isChild;
+    boolean isSleeping;
 
     int reproduceChance;
     int kidsAmount;
@@ -24,14 +25,15 @@ public abstract class Animal extends Objects{
     int maxDaysWithoutFood;
     boolean isBig;
 
-    Animal child;
-    boolean isSleeping;
-
     public abstract Animal createChild();
 
     @Override
     public void act(World world){
-
+        if (world.isDay()){
+            dayTimeActivity(world);
+        } else {
+            nightTimeActivity(world);
+        }
     }
 
     public Object returnClass(){
@@ -46,12 +48,32 @@ public abstract class Animal extends Objects{
         return home != null;
     }
 
-    public void setHole(Home home){
+    public void setHome(Home home){
         this.home = home;
     }
 
     public boolean sameAnimal(Animal animal){
         return animal.getClass() == this.getClass();
+    }
+
+    boolean canReproduce() {
+        return age >= adultAge && age < oldAge && reproduceTimer <= 0 && sameAnimal(this);
+    }
+
+    public void dayTimeActivity(World world){
+        while(world.isDay()){
+            getUp(world);
+            if (getUp(world)){
+                break;
+            }
+        }
+        Move(world);
+        reproduce(world, findOtherSameAnimal(world));
+        eat(world, this);
+    }
+
+    public void nightTimeActivity(World world){
+        sleep(world);
     }
 
     public void Move(World world){
@@ -70,23 +92,13 @@ public abstract class Animal extends Objects{
         return (int) Math.sqrt(dx * dx + dy * dy);
     }
 
-    boolean canReproduce() {
-        return age >= adultAge && age < oldAge && reproduceTimer <= 0;
-    }   
-
-    public Animal findOtherSameAnimal(World world){
-        Location thisLocation = world.getLocation(this);
-        for(Location loc : world.getSurroundingTiles(thisLocation)) {
-            Object otherAnimal = world.getTile(loc);
-            if (otherAnimal instanceof Animal) {
-                Animal partner = (Animal) otherAnimal;
-                if (sameAnimal(partner) &&
-                    partner.canReproduce()) {
-                    return partner;
-                }
+    public void reproduce(World world, Animal partner){
+        if (canReproduce() && partner.canReproduce() && r.nextInt(100) < chanceOfBaby){
+            if (newChild(world)){
+                this.reproduceTimer = cooldown;
+                partner.reproduceTimer = cooldown;
             }
         }
-        return null;
     }
 
     public boolean newChild (World world){
@@ -106,6 +118,20 @@ public abstract class Animal extends Objects{
         }
 
         return born;
+    }
+
+    public Animal findOtherSameAnimal(World world){
+        Location thisLocation = world.getLocation(this);
+        for(Location loc : world.getSurroundingTiles(thisLocation)) {
+            Object otherAnimal = world.getTile(loc);
+            if (otherAnimal instanceof Animal) {
+                Animal partner = (Animal) otherAnimal;
+                if (partner.canReproduce()) {
+                    return partner;
+                }
+            }
+        }
+        return null;
     }
 
     public boolean eatable(Food food) {
@@ -167,8 +193,11 @@ public abstract class Animal extends Objects{
         if (available.isEmpty()){
             return false;
         }
-        world.setTile(available.get(r.nextInt(available.size())), this);
-        return true;
+        if (r.nextInt(100) < 50){
+            world.setTile(available.get(r.nextInt(available.size())), this);
+            return true;
+        }
+        return false;
     }
 
     public Home findHome(World world, Location location){
@@ -230,13 +259,7 @@ public abstract class Animal extends Objects{
     }
 
     public void healthCheck(World world){
-        if (currentHealth <= 0){
-            createCarcass(world, isBig);
-        }
-        if (daysWithoutFood >= maxDaysWithoutFood){
-            createCarcass(world, isBig);
-        }
-        if (age >= maxAge ){
+        if (currentHealth <= 0 || daysWithoutFood >= maxDaysWithoutFood || age >= oldAge){
             createCarcass(world, isBig);
         }
     }
