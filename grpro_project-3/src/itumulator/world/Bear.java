@@ -3,6 +3,8 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
+import javax.annotation.processing.SupportedOptions;
+
 import itumulator.executable.DisplayInformation;
 
 public class Bear extends Animal {
@@ -12,7 +14,9 @@ public class Bear extends Animal {
     private Location territory;
     int territorySize;
     
-public Bear() {
+public Bear(Location territory) {
+
+        this.territory = territory;
         adultAge = 10;
         isChild = false;
 
@@ -27,16 +31,20 @@ public Bear() {
         chanceOfBaby = 50;
         daysWithoutFood = 0;
 
-        territorySize = 5;
+        territorySize = 3;
     }
 
     @Override
     public Animal createChild(){
-        return new Bear();
+        return new Bear(territory);
     }
 
-    public Bear(Location territory) {
-        this.territory = territory;
+    @Override
+    public boolean eatable(Food food) {
+        if (food instanceof Bush) {
+            return true;
+        }
+        return false;
     }
 
     public Location getTerritory() {
@@ -52,7 +60,7 @@ public Bear() {
     
     public void moveInsideTerritory(World world) {
         Set<Location> destinations = world.getEmptySurroundingTiles();
-        List<Location> validLocations = new ArrayList<>(destinations);
+        List<Location> validLocations = new ArrayList<>();
 
         for (Location loc : destinations) {
                 if (isInsideTerritory(loc)) {
@@ -65,9 +73,7 @@ public Bear() {
         }  
 
         Location destination = validLocations.get(r.nextInt(validLocations.size()));
-       if (isInsideTerritory(destination)) {
-            world.move(this, destination);
-        }
+        world.move(this, destination);
     }
 
     public void animalInsideTerritory(World world) {

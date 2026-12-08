@@ -2,5 +2,7 @@
 grass 2
 rabbit 4
 carcass 5
+bear 1
+bush 2
 fungi 5
 Carcass fungi 5
