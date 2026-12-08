@@ -28,6 +28,11 @@ public class Bunny extends Animal{
     }
 
     @Override
+    public void act(World world){
+        super.act(world);
+    }
+
+    @Override
     public DisplayInformation getInformation(){
         if (!isChild){
             return new DisplayInformation(Color.white, "rabbit-large");
@@ -41,43 +46,4 @@ public class Bunny extends Animal{
         return new Bunny();
     }
 
-    @Override
-    public void act(World world){
-        if (age>=adultAge){
-            isChild = false;
-        }
-        if (world.getCurrentTime() % 20 == 0){
-            daysWithoutFood++;
-            age++;
-            if (reproduceTimer > 0) {
-                reproduceTimer--;
-
-            } 
-        }
-        if (!world.isOnTile(this)) {
-            if (world.isDay()) {
-                getUp(world);
-            }
-            return;
-        }
-
-        if (world.isNight()) {
-            sleep(world);
-            return;
-        }
-
-        if (daysWithoutFood >= 1) {
-            eat(world, this);
-        }
-        if(canReproduce() && r.nextInt(100) < chanceOfBaby) {
-            Animal partner = findOtherSameAnimal(world);
-            if (partner != null && newChild(world)) {
-                this.reproduceTimer = cooldown;
-                partner.reproduceTimer = cooldown;
-            }
-
-        }
-        
-        Move(world);
-    }
 }

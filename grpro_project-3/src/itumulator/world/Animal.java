@@ -34,6 +34,9 @@ public abstract class Animal extends Objects{
         } else {
             nightTimeActivity(world);
         }
+        healthCheck(world);
+        ageCheck();
+        Daycounter(world);
     }
 
     public Object returnClass(){
@@ -60,6 +63,21 @@ public abstract class Animal extends Objects{
         return age >= adultAge && age < oldAge && reproduceTimer <= 0 && sameAnimal(this);
     }
 
+    public void ageCheck(){
+        if (age >= adultAge){
+            isChild = false;
+        } else {
+            isChild = true;
+        }
+    }
+
+    public void Daycounter(World world){
+        if (world.getCurrentTime() % 20 == 0){
+            daysWithoutFood++;
+            age++;
+        }
+    }
+
     public void dayTimeActivity(World world){
         while(world.isDay()){
             getUp(world);
@@ -69,7 +87,9 @@ public abstract class Animal extends Objects{
         }
         Move(world);
         reproduce(world, findOtherSameAnimal(world));
-        eat(world, this);
+        if (daysWithoutFood == (maxDaysWithoutFood - 2)){
+            eat(world, this);
+        }
     }
 
     public void nightTimeActivity(World world){
@@ -93,7 +113,7 @@ public abstract class Animal extends Objects{
     }
 
     public void reproduce(World world, Animal partner){
-        if (canReproduce() && partner.canReproduce() && r.nextInt(100) < chanceOfBaby){
+        if (canReproduce() && partner.canReproduce() && reproduceTimer > 0 && r.nextInt(100) < chanceOfBaby){
             if (newChild(world)){
                 this.reproduceTimer = cooldown;
                 partner.reproduceTimer = cooldown;
@@ -258,12 +278,6 @@ public abstract class Animal extends Objects{
         return null;
     }
 
-    public void healthCheck(World world){
-        if (currentHealth <= 0 || daysWithoutFood >= maxDaysWithoutFood || age >= oldAge){
-            createCarcass(world, isBig);
-        }
-    }
-
     public void createCarcass(World world, boolean isBig){
         Location deathLocation;
 
@@ -284,6 +298,12 @@ public abstract class Animal extends Objects{
             System.out.println("No room for carcass");   // temporary
         }
         world.delete(this);    
+    }
+
+    public void healthCheck(World world){
+        if (currentHealth <= 0 || daysWithoutFood >= maxDaysWithoutFood || age >= oldAge){
+            createCarcass(world, isBig);
+        }
     }
 
 }

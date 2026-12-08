@@ -134,7 +134,6 @@ public class Wolf extends Animal {
         }
 
         if (min <= 1) {
-            prey.die(world, false);
             daysWithoutFood = Math.max(0, daysWithoutFood - 3);
         } else {
             goFromHereToHere(world, here, world.getLocation(prey));
@@ -207,9 +206,7 @@ public class Wolf extends Animal {
         }
     }
     
-    @Override
       public void die(World world, boolean isBig) {
          pack.removeFromPack(this);
-         super.die(world, isBig);
     }
 }
