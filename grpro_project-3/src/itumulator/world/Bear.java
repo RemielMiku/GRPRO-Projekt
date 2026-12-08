@@ -8,9 +8,10 @@ import itumulator.executable.DisplayInformation;
 public class Bear extends Animal {
 
     boolean hasHome;
-    private Set<Location> territory = new HashSet<>();
+    //private Set<Location> territory = new HashSet<>();
     boolean isSleeping;
     boolean isHunting;
+    private Location territory;
     
 public Bear() {
         adultAge = 10;
@@ -26,11 +27,21 @@ public Bear() {
         searchRadius = 5;
         chanceOfBaby = 50;
         daysWithoutFood = 0;
+    }
 
-        newHome = new Teritorie();
-        home = newHome;
+    public Bear(Location territory) {
+        this.territory = territory;
+    }
 
-        hasHome = false;
+    public Location getTerritory() {
+        return territory;
+    }
+
+    private boolean isInsideTerritory(Location location, int radius) {
+        int dx = location.getX() - territory.getX();
+        int dy = location.getY() - territory.getY();
+
+        return dx * dx + dy * dy <= radius * radius;
     }
     
     public void moveInsideTerritory(World world) {
@@ -40,13 +51,12 @@ public Bear() {
                  return;
                 }  
         Location one = list.get(r.nextInt(list.size()));
-       if (territory.contains(one)) {
+       if (isInsideTerritory(one, 5)) {
             world.move(this, one);
         }
-        
     }
 
-    public void animalInsideTerritory(World world) {
+    /*public void animalInsideTerritory(World world) {
     for (Location loc : territory) {
         Object obj = world.getTile(loc);
 
@@ -54,14 +64,14 @@ public Bear() {
             isHunting = true;
         }
     }
-    } 
+    } */
 
     @Override
     public Animal createChild(){
         return new Bear();
     }
 
-    public void setTeritorie(Teritorie teritorie, World world) {
+    /*public void setTeritorie(Teritorie teritorie, World world) {
         Location currentLocation = world.getLocation(this);
 
         if (currentLocation == null) {
@@ -73,24 +83,20 @@ public Bear() {
         territory.addAll(world.getSurroundingTiles(currentLocation, 1));
         hasHome = true;
         
-    }
+    }*/
 
     public void hunt(World world) {
-        for (Location loc : territory) {
+        for (Location loc : world.getSurroundingTiles(territory, 3)) {
             Object obj = world.getTile(loc);
-            if (obj instanceof Animal animal && animal != this) {
+            if (obj instanceof Animal enemy && enemy != this) {
                 if (daysWithoutFood < 1) {
-                animal.currentHealth -= 20;
+                enemy.currentHealth -= 20;
             } else {
-                animal.currentHealth = 0;
+                enemy.currentHealth = 0;
             }
         }
     }
 }
-
-    public boolean isInsideTerritory(Location location) {
-        return territory.contains(location);
-    }
 
     public void sleep(){
         if (daysWithoutFood < 1) {
@@ -104,9 +110,6 @@ public Bear() {
 
     @Override
     public void act(World world) {
-        if(!hasHome) {
-            setTeritorie(new Teritorie(), world);
-        }
         if (age>=adultAge){
             isChild = false;    
         }

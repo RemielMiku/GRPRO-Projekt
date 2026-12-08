@@ -57,6 +57,8 @@ public class Main {
         program.setDisplayInformation(Burrow.class, Burrow);
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         program.setDisplayInformation(Grass.class, grass);
+        DisplayInformation WolfDen = new DisplayInformation(Color.black, "hole");
+        program.setDisplayInformation(WolfDen.class, WolfDen);
         
         loading.populate(world);
         program.show();

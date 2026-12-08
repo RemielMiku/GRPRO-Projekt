@@ -119,9 +119,13 @@ public class FileHandler {
     public void populate(World world) {
         for (Enteries e : entries) {
             if (e.type.equals("wolf")) {
-                // hvordan man placeret en folk (PlaceFolk????(world, e.amount);
-            } else {
-                for (int i = 0; i < e.amount; i++) {
+               placePack(world, e.amount);
+                } else if (e.type.equals("bear")){
+                    for (int i = 0; i < e.amount; i++) {
+                    placeBear(world, e.coordinate);
+                }
+               } else {
+                    for (int i = 0; i < e.amount; i++) {
                     placeSingle(world, e.type, e.infected);
                 }
             }
@@ -165,7 +169,6 @@ public class FileHandler {
     }
 
     // Placere bjørne med deres fucked teritorium
-    /*
     private void placeBear(World world, Location coordinate) {
         Location center = coordinate;
         if (center == null) {
@@ -173,11 +176,11 @@ public class FileHandler {
         }
         Location spot = center;
         if (!world.isTileEmpty(center)) {
-            spot = nearbyFreeLocation(world, center, 2, "bear");
+            spot = CloseFreeLocation(world, center, 2, "bear");
         }
         world.setTile(spot, new Bear(center));
     }
-    */
+
     // Finds a nearby free location within a given radius, or returns a random free location if none are found.
     private Location CloseFreeLocation(World world, Location around, int radius, String type) {
         List<Location> Closeby = new ArrayList<>();
@@ -192,4 +195,5 @@ public class FileHandler {
         return Closeby.get(r.nextInt(Closeby.size()));
     }
 }
+
 

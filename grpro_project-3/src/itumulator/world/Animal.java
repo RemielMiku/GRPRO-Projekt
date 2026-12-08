@@ -21,6 +21,7 @@ public abstract class Animal extends Objects{
     int searchRadius;
     
     int daysWithoutFood;
+    int maxDaysWithoutFood;
 
     Animal child;
 

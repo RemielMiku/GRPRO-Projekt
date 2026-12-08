@@ -11,7 +11,7 @@ public class Wolf extends Animal {
        pack.addToPack(this);
 
        maxHealth = 80;
-       CurrentHealth = maxHealth;
+       currentHealth = maxHealth;
        maxAge = 40;
        adultAge = 5;
        oldAge = 25;
@@ -42,7 +42,7 @@ public class Wolf extends Animal {
             if (reproduceTimer > 0) {
                 reproduceTimer--;
             }
-            CurrentHealth = Math.min(maxHealth, CurrentHealth + 1);
+            currentHealth = Math.min(maxHealth, currentHealth + 1);
             if (age >= adultAge) {
                 isChild = false;
             }
@@ -110,8 +110,8 @@ public class Wolf extends Animal {
     }
 
     private void attack(World world, Wolf enemy) {
-        enemy.CurrentHealth -= 1 + r.nextInt(3);
-        if (enemy.CurrentHealth <= 0) {
+        enemy.currentHealth -= 1 + r.nextInt(3);
+        if (enemy.currentHealth <= 0) {
             enemy.die(world, true);
         }
     }
@@ -176,6 +176,10 @@ public class Wolf extends Animal {
 
       @Override
       public void sleep(World world) {
+
+        if (!world.isOnTile(this)) {
+            return;
+        }
         Location here = world.getLocation(this);
 
         if (pack.thisDen == null) {
@@ -187,6 +191,7 @@ public class Wolf extends Animal {
             world.setTile(here, den);
             pack.setPackDen(den);
         }
+        
         home = pack.thisDen;
 
         Location denLocation = world.getLocation(home);
@@ -196,7 +201,8 @@ public class Wolf extends Animal {
             goFromHereToHere(world, here, denLocation);
         }
     }
-      @Override
+    
+    @Override
       public void die(World world, boolean isBig) {
          pack.removeFromPack(this);
          super.die(world, isBig);
