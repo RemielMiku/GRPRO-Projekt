@@ -46,7 +46,9 @@ public class Bunny extends Animal{
 
     @Override
     public Animal createChild(){
-        return new Bunny();
+        Bunny baby = new Bunny();
+        baby.age = 0;
+        return baby;
     }
 
     @Override

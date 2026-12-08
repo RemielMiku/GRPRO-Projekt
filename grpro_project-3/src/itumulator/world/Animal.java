@@ -172,13 +172,18 @@ public abstract class Animal extends Objects{
             return true;
         }
         return false;
+    
+    }public void consume(World world, Object food){
+        world.delete(food);
     }
+
+
 
     public boolean eat(World world) {
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
         int Dist = Integer.MAX_VALUE;
-        for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
+        for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
             if(world.getNonBlocking(loc) instanceof Food && eatable((Food) world.getNonBlocking(loc)) && world.isTileEmpty(loc)){
                 int dis = distanceCalc(nowLocation, loc);
                 if (dis < Dist) {
@@ -193,7 +198,7 @@ public abstract class Animal extends Objects{
         if (distanceCalc(nowLocation, eatLocation) <= 1) {
                 Object food = world.getNonBlocking(eatLocation);
                 world.move(this, eatLocation);
-                world.delete(food);
+                consume(world, food);
                 daysWithoutFood = 0;
         } else {
                 goFromHereToHere(world, nowLocation, eatLocation);
