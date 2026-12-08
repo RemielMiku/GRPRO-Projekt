@@ -9,9 +9,7 @@ public abstract class Canivore extends Animal {
     }
 
     @Override
-    public Animal createChild() {
-        return new Canivore();
-    }
+    public abstract Canivore createChild();
 
     @Override 
     public boolean eatable(Food food) {
