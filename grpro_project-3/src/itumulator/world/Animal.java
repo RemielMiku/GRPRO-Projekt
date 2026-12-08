@@ -49,6 +49,10 @@ public abstract class Animal extends Objects{
         this.home = home;
     }
 
+    public void getHomeLocation(World world, Location location){
+        this.home = (Home) world.getNonBlocking(location);
+    }
+
     public boolean sameAnimal(Animal animal){
         return animal.getClass() == this.getClass();
     }
@@ -127,10 +131,10 @@ public abstract class Animal extends Objects{
                 }
             }
         }
-        if (eatLocation != null) {
-           Object grass = world.getNonBlocking(eatLocation);
+        if (eatLocation != null && !(world.getNonBlocking(eatLocation) instanceof Bush)) {
+           Object food = world.getNonBlocking(eatLocation);
             world.move(this,eatLocation);
-            world.delete(grass);
+            world.delete(food);
             daysWithoutFood = 0;
         }
     }

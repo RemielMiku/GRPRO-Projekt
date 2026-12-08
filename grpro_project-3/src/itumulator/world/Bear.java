@@ -39,9 +39,13 @@ public Bear(Location territory) {
         return new Bear(territory);
     }
 
-    @Override
+    @Override 
     public boolean eatable(Food food) {
-        if (food instanceof Bush) {
+        if (food instanceof Carcass) {
+            return true;
+            
+        } else if (food instanceof Bush bush) {
+            bush.pick();
             return true;
         }
         return false;
