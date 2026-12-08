@@ -147,7 +147,7 @@ public class Wolf extends Animal {
         if (mate != null && distanceCalc(here, world.getLocation(mate)) > 2) {
             goFromHereToHere(world, here, world.getLocation(mate));
         } else {
-            Move(world);
+            moveAround(world);
         }
     }
 
@@ -183,7 +183,7 @@ public class Wolf extends Animal {
 
         if (pack.thisDen == null) {
             if (world.containsNonBlocking(here)) {
-                Move(world);
+                moveAround(world);
                 return;
             }
             WolfDen den = new WolfDen();
@@ -207,9 +207,8 @@ public class Wolf extends Animal {
     }
     
       public void die(World world, boolean isBig) {
-         Location here = world.getLocation(this);
          pack.removeFromPack(this);
          world.delete(this);
-
+         createCarcass(world, true);
     }
 }
