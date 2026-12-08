@@ -24,6 +24,9 @@ public abstract class Animal extends Objects{
     int maxDaysWithoutFood;
 
     Animal child;
+    boolean isSleeping;
+
+    Object food;
 
     public abstract Animal createChild();
 
@@ -110,9 +113,8 @@ public abstract class Animal extends Objects{
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
         int Dist = Integer.MAX_VALUE;
-        if (this.getClass() == Bunny.class) {
-            for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
-            if(world.getNonBlocking(loc) instanceof Grass && world.isTileEmpty(loc)){
+        for (Location loc : world.getSurroundingTiles(nowLocation, 10)) {
+            if(world.getNonBlocking(loc) instanceof food && world.isTileEmpty(loc)){
                 int dis = distanceCalc(nowLocation, loc);
                 if (dis < Dist) {
                 eatLocation = loc;
@@ -120,13 +122,11 @@ public abstract class Animal extends Objects{
                 }
             }
         }
-        }
         if (eatLocation != null) {
            Object grass = world.getNonBlocking(eatLocation);
             world.move(this,eatLocation);
             world.delete(grass);
             daysWithoutFood = 0;
-
         }
     }
 

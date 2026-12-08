@@ -148,9 +148,9 @@ public class FileHandler {
             world.setTile(loc, new Bush());
         } else if (type.equals("carcass")) {
             world.setTile(loc, new Carcass(r.nextBoolean(), infected));
-        } // else if (type.equals("fungi")) {
-           //  world.setTile(loc, new Fungus(r.nextBoolean()));
-        // }
+        } else if (type.equals("fungi")) {
+           world.setTile(loc, new Fungus(r.nextBoolean()));
+        }
     }
 
     // Placere i flok

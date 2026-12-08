@@ -1,6 +1,9 @@
 package itumulator.world;
 
 public abstract class Canivore extends Animal {
+    
+    boolean isHunting;
+    Object food;
 
     public Canivore() {
         
@@ -10,6 +13,7 @@ public abstract class Canivore extends Animal {
     public Animal createChild() {
         return new Canivore();
     }
+}
 
     
     
