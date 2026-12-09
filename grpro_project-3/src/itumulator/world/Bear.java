@@ -33,19 +33,14 @@ public Bear(Location territory) {
         daysWithoutFood = 0;
         maxDaysWithoutFood = 7;
 
-        napTimer = 0;
-
         isBig = true;
-        isSleeping = false;
     }
 
     
 
     @Override
-        public Canivore createChild() {
-        Bear baby = new Bear(territory);
-        baby.age = 0;
-        return baby;
+    public Canivore createChild() {
+        return new Bear(territory);
     }
 
     public Location getTerritory() {
@@ -68,7 +63,7 @@ public Bear(Location territory) {
         if (food instanceof Bush bush){
             return bush.Berries();
         }
-        return food instanceof Carcass; 
+        return super.eatable(food);
     }
 
     @Override
@@ -107,7 +102,7 @@ public Bear(Location territory) {
         world.move(this, valid.get(r.nextInt(valid.size())));
     }
 
-    public void hunt(World world) {
+    private void defendTerritory(World world) {
         for (Location loc : world.getSurroundingTiles(territory, territorySize)) {
             if (!isInsideTerritory(loc)) {
                 continue;
@@ -123,50 +118,20 @@ public Bear(Location territory) {
         }
     }
 
-    private boolean huntOutside(World world) {
-    Location here = world.getLocation(this);
-    Animal prey = null;
-    Location preyLoc = null;
-    int min = Integer.MAX_VALUE;
-
-    for (Location l : world.getSurroundingTiles(here, huntRadius)) {
-        if (world.getTile(l) instanceof Animal a && !sameAnimal(a)) {
-            int d = distanceCalc(here, l);
-            if (d < min) {
-                prey = a;
-                preyLoc = l;
-                min = d;
-            }
-        }
-    }
-    if (prey == null) {
-        return false;
-    }
-
-    if (min <= 1) {
-        prey.createCarcass(world, prey.isBig); 
-    } else {
-        goFromHereToHere(world, here, preyLoc);
-    }
-    return true;
-}
-
     private void bearRoutine(World world) {
         if (napTimer > 0) {
             isSleeping = true;
-            napTimer--;  
-            return;                                                   
+            napTimer--;
+            return;
         }
         isSleeping = false;
 
-        if (isVeryHungry()) {
-            if (eat(world) || huntOutside(world)) {
-                return;
-            }
+        if (isVeryHungry() && findFood(world, huntRadius)) {
+            return;
         }
 
-        hunt(world);
-        super.dayTimeActivity(world);  
+        defendTerritory(world);
+        super.dayTimeActivity(world);
     }
 
     @Override

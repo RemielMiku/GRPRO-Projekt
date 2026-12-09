@@ -53,7 +53,7 @@ public class Carcass extends Animal implements Food {
     }
 
     @Override
-    public void act(World world) {
+    public void dayCounter(World world) {
         currentHealth--;
         if (infected){
             currentHealth--;

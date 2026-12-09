@@ -22,11 +22,6 @@ public class Bush extends Organism implements Food {
     }
 
     @Override 
-    public void act(World world) {
-        super.act(world);
-    }
-
-    @Override 
     public void dayCounter(World world){
         if (!berries && world.getCurrentTime() % World.getTotalDayDuration() == 0) {
             counter--;

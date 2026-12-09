@@ -37,7 +37,7 @@ public abstract class Animal extends Objects{
             nightTimeActivity(world);
         }
         ageCheck();
-        dayCounter(world);
+        super.act(world);
     }
 
     public Home createHome(){
@@ -76,6 +76,7 @@ public abstract class Animal extends Objects{
         }
     }
 
+    @Override 
     public void dayCounter(World world){
         if (world.getCurrentTime() % 20 == 0){
             daysWithoutFood++;
@@ -177,41 +178,41 @@ public abstract class Animal extends Objects{
     }
 
     public boolean eat(World world) {
-    Location nowLocation = world.getLocation(this);
-    Location eatLocation = null;
-    int Dist = Integer.MAX_VALUE;
+        Location nowLocation = world.getLocation(this);
+        Location eatLocation = null;
+        int Dist = Integer.MAX_VALUE;
 
-    for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
-        Object tile = world.getTile(loc);        
-        if (tile == null) {
-            tile = world.getNonBlocking(loc);   
-        }
-        if (tile instanceof Food f && eatable(f)) {
-            int dis = distanceCalc(nowLocation, loc);
-            if (dis < Dist) {
-                eatLocation = loc;
-                Dist = dis;
+        for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
+            Object tile = world.getTile(loc);        
+            if (tile == null) {
+                tile = world.getNonBlocking(loc);   
+            }
+            if (tile instanceof Food f && eatable(f)) {
+                int dis = distanceCalc(nowLocation, loc);
+                if (dis < Dist) {
+                    eatLocation = loc;
+                    Dist = dis;
+                }
             }
         }
-    }
-    if (eatLocation == null) {
-        return false;
-    }
+        if (eatLocation == null) {
+            return false;
+        }
 
-    if (distanceCalc(nowLocation, eatLocation) <= 1) {
-        Object food = world.getTile(eatLocation);
-        if (food == null) {
-            food = world.getNonBlocking(eatLocation);
+        if (distanceCalc(nowLocation, eatLocation) <= 1) {
+            Object food = world.getTile(eatLocation);
+            if (food == null) {
+                food = world.getNonBlocking(eatLocation);
+            }
+            consume(world, food);
+            if (world.isTileEmpty(eatLocation)) {
+                world.move(this, eatLocation);
+            }
+            daysWithoutFood = 0;
+        } else {
+            goFromHereToHere(world, nowLocation, eatLocation);
         }
-        consume(world, food);
-        if (world.isTileEmpty(eatLocation)) {
-            world.move(this, eatLocation);
-        }
-        daysWithoutFood = 0;
-    } else {
-        goFromHereToHere(world, nowLocation, eatLocation);
-    }
-    return true;
+        return true;
     }
 
     public void sleep(World world){

@@ -36,8 +36,18 @@ public class Wolf extends Canivore {
    }
 
    @Override
-    public boolean eatable(Food food) {
-        return food instanceof Carcass;
+        protected boolean isPrey(Animal prey) {
+        return prey instanceof Bunny;
+    }
+
+    @Override
+    public Home createHome(){
+        return new WolfDen();
+    }
+
+    @Override
+    public boolean canUseHome(Home h){
+        return h instanceof WolfDen;
     }
 
    @Override 
@@ -65,8 +75,8 @@ public class Wolf extends Canivore {
     }
 
     @Override
-      public void sleep(World world) {
-    Location here = world.getLocation(this);
+    public void sleep(World world) {
+        Location here = world.getLocation(this);
 
         if (pack.thisDen == null) {
             if (world.containsNonBlocking(here)) {
@@ -114,10 +124,8 @@ public class Wolf extends Canivore {
             tryReproduce(world, here);
         }
 
-        if (daysWithoutFood >= 1){
-            if (eat(world) || hunt(world, here)) {
-                return;
-            }
+        if (daysWithoutFood >= 1 && findFood(world, radiusHunt)) {
+            return;
         }
         followPack(world, here);
     }
@@ -139,30 +147,6 @@ public class Wolf extends Canivore {
 
     private void attack(Wolf enemy) {
         enemy.currentHealth -= 1 + r.nextInt(3);
-    }
-
-    private boolean hunt(World world, Location here) {
-        Bunny prey = null;
-        int min = Integer.MAX_VALUE;
-        for (Location l : world.getSurroundingTiles(here, radiusHunt)) {
-        if (world.getTile(l) instanceof Bunny b) {
-            int d = distanceCalc(here, l);
-            if (d < min) {
-                prey = b;
-                min = d;
-            }
-        }
-    }
-    if (prey == null) {
-        return false;
-    }
-
-    if (min <= 1) {
-        prey.createCarcass(world, prey.isBig); 
-    } else {
-        goFromHereToHere(world, here, world.getLocation(prey));
-    }
-    return true;
     }
 
     private void followPack(World world, Location here) {

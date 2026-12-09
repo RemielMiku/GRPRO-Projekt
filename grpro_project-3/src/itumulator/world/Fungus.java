@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 public class Fungus extends Organism {
     boolean isBig;
-    private int stepCounter;
     int spreadStep;
     int spredRadius = 3; /// can spread to carcasses within a radius of 3
 
@@ -23,12 +22,6 @@ public class Fungus extends Organism {
     public void act(World world){
         super.act(world);
         infest(world);
-    }
-
-    @Override 
-    public void dayCounter(World world){
-        super.dayCounter(world);
-        stepCounter++;
     }
 
     private ArrayList<Carcass> nearbyCarcasses(World world, Location loc){

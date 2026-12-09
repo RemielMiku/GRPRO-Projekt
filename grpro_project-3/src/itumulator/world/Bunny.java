@@ -2,9 +2,7 @@ package itumulator.world;
 import itumulator.executable.DisplayInformation;
 import java.awt.*;
 
-public class Bunny extends Animal{
-
-    Burrow burrow;
+public class Bunny extends Herbivore{
 
     public Bunny() {
         kidsAmount = 2;
@@ -14,16 +12,13 @@ public class Bunny extends Animal{
         oldAge = 15;
         searchRadius = 5;
         chanceOfBaby = 25;
-        age = 0;
 
-        daysWithoutFood = 0;
         maxDaysWithoutFood = 3;
 
         maxHealth = 40;
         currentHealth = maxHealth;
 
         isBig = false;
-        isSleeping = false;
     }
 
     @Override
@@ -34,14 +29,6 @@ public class Bunny extends Animal{
     @Override
     public boolean canUseHome(Home h){
         return h instanceof Burrow;
-    }
-
-    @Override 
-    public boolean eatable(Food food) {
-        if (food instanceof Grass) {
-            return true;
-        } 
-        return false;
     }
 
     @Override

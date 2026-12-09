@@ -6,7 +6,6 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 public abstract class Objects implements Actor, DynamicDisplayInformationProvider{
     int age;
     int maxAge;
-    boolean isAlive = true;
     Location location;
     Random r = new Random();
 
