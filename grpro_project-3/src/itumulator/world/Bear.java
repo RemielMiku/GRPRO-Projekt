@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.List;
 import itumulator.executable.DisplayInformation;
 
-public class Bear extends Canivore {
+public class Bear extends Carnivore {
     private Location territory;
     int territorySize;
     int napTimer;
@@ -39,7 +39,7 @@ public Bear(Location territory) {
     
 
     @Override
-    public Canivore createChild() {
+    public Animal createChild() {
         return new Bear(territory);
     }
 

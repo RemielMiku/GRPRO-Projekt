@@ -18,6 +18,11 @@ public class Carcass extends Animal implements Food {
         currentHealth = maxHealth;
     }
 
+    @Override
+    public void act(World world){
+        dayCounter(world);
+    }
+
     public boolean isInfected(){
         return infected;
     }

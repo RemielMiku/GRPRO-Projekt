@@ -1,11 +1,6 @@
 package itumulator.world;
 
-public abstract class Canivore extends Animal {
-    
-    boolean isHunting;
-
-    @Override
-    public abstract Canivore createChild();
+public abstract class Carnivore extends Animal {
 
     @Override 
     public boolean eatable(Food food) {

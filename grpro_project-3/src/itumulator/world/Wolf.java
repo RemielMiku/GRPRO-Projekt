@@ -2,7 +2,7 @@ package itumulator.world;
 import itumulator.executable.DisplayInformation;
 import java.awt.*;
 
-public class Wolf extends Canivore {
+public class Wolf extends Carnivore {
    int radiusEnemies = 8, radiusHunt = 7, radiusDen = 3;
    WolfPack pack;
 
@@ -31,7 +31,7 @@ public class Wolf extends Canivore {
    }
    // Animal methods
    @Override 
-   public Canivore createChild(){
+   public Animal createChild(){
        return new Wolf(pack);
    }
 
@@ -71,7 +71,7 @@ public class Wolf extends Canivore {
             getUp(world);
             return;
         }
-        WolfActivities(world);
+        wolfActivities(world);
     }
 
     @Override
@@ -106,7 +106,7 @@ public class Wolf extends Canivore {
         }
     }
  
-    private void WolfActivities(World world) {
+    private void wolfActivities(World world) {
         Location here = world.getLocation(this);
 
         Wolf enemy = findEnemy(world, here);
