@@ -18,7 +18,16 @@ public abstract class Objects implements Actor, DynamicDisplayInformationProvide
         return location;
     }
 
-    public void act(World world){}
+    @Override 
+    public void act(World world){
+        dayCounter(world);
+    }
+
+    public void dayCounter(World world){
+        if (world.getCurrentTime() % 20 == 0){
+            age++;
+        }
+    }
 
     public ArrayList<Location> getSurroundingTilesWithoutNonBlocking(int radius, World world){
         ArrayList<Location> SurroundingNonblockingTiles = new ArrayList<>();

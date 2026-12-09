@@ -8,6 +8,7 @@ public class Fungus extends Organism {
     boolean isBig;
     private int stepCounter;
     int spreadStep;
+    int spredRadius = 3; /// can spread to carcasses within a radius of 3
 
     public Fungus(boolean isBig){
         this.isBig = isBig;
@@ -17,19 +18,22 @@ public class Fungus extends Organism {
             spreadStep = 20;
         }
     }
-    
+
     @Override
-    public DisplayInformation getInformation(){
-        if (isBig){
-            return new DisplayInformation(Color.red, "fungi");
-        } else {
-            return new DisplayInformation(Color.red, "fungi-small");
-        }
+    public void act(World world){
+        super.act(world);
+        infest(world);
+    }
+
+    @Override 
+    public void dayCounter(World world){
+        super.dayCounter(world);
+        stepCounter++;
     }
 
     private ArrayList<Carcass> nearbyCarcasses(World world, Location loc){
         ArrayList<Carcass> Carcasses = new ArrayList<>();
-        for (Location l : world.getSurroundingTiles(loc, 3)){ /// can spread to carcasses within a radius of 3
+        for (Location l : world.getSurroundingTiles(loc, spredRadius)){ 
             if (world.getTile(l) instanceof Carcass c){ 
                 Carcasses.add(c);
             }
@@ -37,12 +41,8 @@ public class Fungus extends Organism {
         return Carcasses;
     }
 
-    @Override
-    public void act(World world){
-        stepCounter++;
-        age++;
-        Location loc = world.getLocation(this);
-        ArrayList<Carcass> Carcasses = nearbyCarcasses(world, loc);
+    public void infest(World world){
+        ArrayList<Carcass> Carcasses = nearbyCarcasses(world, getLocation());
         if (stepCounter>=spreadStep) {
             if (Carcasses.isEmpty()){
             world.delete(this);
@@ -53,7 +53,15 @@ public class Fungus extends Organism {
             }
             stepCounter = 0;
         }
+    }
 
+    @Override
+    public DisplayInformation getInformation(){
+        if (isBig){
+            return new DisplayInformation(Color.red, "fungi");
+        } else {
+            return new DisplayInformation(Color.red, "fungi-small");
+        }
     }
 
 }

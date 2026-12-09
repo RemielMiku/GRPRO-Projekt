@@ -8,8 +8,6 @@ public class Bush extends Organism implements Food {
     int counter = 0;
     Boolean berries = true;
 
-    
-    
     boolean Berries() {
         return berries;
     }
@@ -21,10 +19,15 @@ public class Bush extends Organism implements Food {
         berries = false;
         counter = regrowtime;
         return 1;
-
     }
+
     @Override 
     public void act(World world) {
+        super.act(world);
+    }
+
+    @Override 
+    public void dayCounter(World world){
         if (!berries && world.getCurrentTime() % World.getTotalDayDuration() == 0) {
             counter--;
             if (counter <= 0) {

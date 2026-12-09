@@ -13,13 +13,12 @@ public class Grass extends Organism implements Food {
     }
 
     @Override
-    public DisplayInformation getInformation(){
-        return new DisplayInformation(java.awt.Color.green, "grass");
+    public void act(World world){
+        super.act(world);
     }
 
-
-    @Override
-    public void act(World world){
+    @Override 
+    public void dayCounter(World world){
         stepCounter++;
         if (location == null) {
             System.out.println("ERROR: Grass has no location!");
@@ -34,6 +33,11 @@ public class Grass extends Organism implements Food {
                 stepCounter = 0;
             }
         }
+    }
+
+    @Override
+    public DisplayInformation getInformation(){
+        return new DisplayInformation(java.awt.Color.green, "grass");
     }
 
 }
