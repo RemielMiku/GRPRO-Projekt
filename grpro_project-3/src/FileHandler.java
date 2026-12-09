@@ -175,8 +175,9 @@ public class FileHandler {
             center = randomFreeLocation(world, false, "bear");
         }
         Location spot = center;
+
         if (!world.isTileEmpty(center)) {
-            spot = CloseFreeLocation(world, center, 2, "bear");
+            spot = CloseFreeLocation(world, center, 5, "bear");
         }
         world.setTile(spot, new Bear(center));
     }
