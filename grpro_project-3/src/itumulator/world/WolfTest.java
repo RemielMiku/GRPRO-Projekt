@@ -1,14 +1,14 @@
 package itumulator.world;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.Assert.*;
+import org.junit.Test;
+import org.junit.Before;
 
 public class WolfTest {
     World w;
 
     // Sætter verden op
-    @BeforeEach
+    @Before
     public void start() {
         w = new World(10);
     }
