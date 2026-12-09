@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Fungus extends Organism {
     boolean isBig;
     int spreadStep;
-    int spredRadius = 3; /// can spread to carcasses within a radius of 3
+    int spreadRadius = 3; /// can spread to carcasses within a radius of 3
 
     public Fungus(boolean isBig){
         this.isBig = isBig;
@@ -26,7 +26,7 @@ public class Fungus extends Organism {
 
     private ArrayList<Carcass> nearbyCarcasses(World world, Location loc){
         ArrayList<Carcass> Carcasses = new ArrayList<>();
-        for (Location l : world.getSurroundingTiles(loc, spredRadius)){ 
+        for (Location l : world.getSurroundingTiles(loc, spreadRadius)){ 
             if (world.getTile(l) instanceof Carcass c){ 
                 Carcasses.add(c);
             }
