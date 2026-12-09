@@ -95,6 +95,8 @@ public class Main {
         program.setDisplayInformation(Bunny.class, bunny);
         DisplayInformation bear = new DisplayInformation(Color.white, "bear");
         program.setDisplayInformation(Bear.class, bear);
+        DisplayInformation bush = new DisplayInformation(Color.white, "bush-berries");
+        program.setDisplayInformation(Bush.class, bush);
 
         /* ///// manually add Burrow and bunny /////
         Location burrowLocation = new Location(rand.nextInt(size), rand.nextInt(size));

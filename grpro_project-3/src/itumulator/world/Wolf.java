@@ -2,28 +2,43 @@ package itumulator.world;
 import itumulator.executable.DisplayInformation;
 import java.awt.*;
 
-public class Wolf extends Animal {
-   int radiusEnemies = 8, radiusHunt = 7, radiusDen = 3, maxDaysWithoutFood = 10;
+public class Wolf extends Canivore {
+   int radiusEnemies = 8, radiusHunt = 7, radiusDen = 3;
    WolfPack pack;
 
    public Wolf(WolfPack pack){
        this.pack = pack;
-       pack.addToPack(this);
+        pack.addToPack(this);
 
-       maxHealth = 80;
-       currentHealth = maxHealth;
-       maxAge = 40;
-       adultAge = 5;
-       oldAge = 25;
-       isChild = false;
-       kidsAmount = 1;
-       chanceOfBaby = 40;
+        maxHealth = 80;
+        currentHealth = maxHealth;
+
+        adultAge = 5;
+        oldAge = 25;
+        age = 0;
+
+        kidsAmount = 1;
+        reproduceTimer = 0;
+        cooldown = 2;
+        chanceOfBaby = 40;
+        searchRadius = 5;
+
+        daysWithoutFood = 0;
+        maxDaysWithoutFood = 5;
+
+        isBig = true;
+        isSleeping = false;
    }
    // Animal methods
    @Override 
-   public Animal createChild(){
+   public Canivore createChild(){
        return new Wolf(pack);
    }
+
+   @Override
+    public boolean eatable(Food food) {
+        return food instanceof Carcass;
+    }
 
    @Override 
    public DisplayInformation getInformation(){
@@ -32,51 +47,63 @@ public class Wolf extends Animal {
        } else {
            return new DisplayInformation(Color.gray, "wolf");
        }
-   }
+    }
 
-   @Override 
-   public void act(World world){
-       if (world.getCurrentTime() % World.getTotalDayDuration() == 0) {
-            age++;
-            daysWithoutFood++;
-            if (reproduceTimer > 0) {
-                reproduceTimer--;
+    @Override
+    public void createCarcass(World world, boolean isBig) {
+        pack.removeFromPack(this);         
+        super.createCarcass(world, isBig);  
+    }
+
+    @Override
+    public void dayTimeActivity(World world) {
+        if (isSleeping) {
+            getUp(world);
+            return;
+        }
+        WolfActivities(world);
+    }
+
+    @Override
+      public void sleep(World world) {
+    Location here = world.getLocation(this);
+
+        if (pack.thisDen == null) {
+            if (world.containsNonBlocking(here)) {
+                moveAround(world);
+                return;
             }
-            currentHealth = Math.min(maxHealth, currentHealth + 1);
-            if (age >= adultAge) {
-                isChild = false;
-            }
+            WolfDen den = new WolfDen();
+            world.setTile(here, den);
+            pack.setPackDen(den);
         }
 
-        if (daysWithoutFood >= maxDaysWithoutFood || age >= maxAge) {
-            die(world, true);
+        home = pack.thisDen;
+
+        if (home == null || !world.isOnTile(home)) {
+            home = null;
+            pack.thisDen = null; 
             return;
         }
 
-        if (!world.isOnTile(this)) {
-            if (world.isDay()) {
-                getUp(world);
-            }
-            return;
+        Location denLocation = world.getLocation(home);
+
+        if (distanceCalc(here, denLocation) <= 1) {
+            world.remove(this);
+            isSleeping = true;
+        } else {
+            goFromHereToHere(world, here, denLocation);
         }
-
-        if (world.isNight()) {
-            sleep(world);
-            return;
-        }
-
-        daytimeActivities(world);
-   }
-   // Our methods
-
-   private void daytimeActivities(World world) {
+    }
+ 
+    private void WolfActivities(World world) {
         Location here = world.getLocation(this);
 
         Wolf enemy = findEnemy(world, here);
         if (enemy != null) {
             Location enemyLocation = world.getLocation(enemy);
             if (distanceCalc(here, enemyLocation) <= 1) {
-                attack(world, enemy);
+                attack(enemy);
             } else {
                 goFromHereToHere(world, here, enemyLocation);
             }
@@ -87,8 +114,10 @@ public class Wolf extends Animal {
             tryReproduce(world, here);
         }
 
-        if (daysWithoutFood >= 1 && hunt(world, here)) {
-            return;
+        if (daysWithoutFood >= 1){
+            if (eat(world) || hunt(world, here)) {
+                return;
+            }
         }
         followPack(world, here);
     }
@@ -97,11 +126,10 @@ public class Wolf extends Animal {
         Wolf best = null;
         int min = Integer.MAX_VALUE;
         for (Location l : world.getSurroundingTiles(here, radiusEnemies)) {
-            Object o = world.getTile(l);
-            if (o instanceof Wolf && ((Wolf) o).pack != pack) {
+            if (world.getTile(l) instanceof Wolf w && w.pack != pack) {
                 int d = distanceCalc(here, l);
                 if (d < min) {
-                    best = (Wolf) o;
+                    best = w;
                     min = d;
                 }
             }
@@ -109,53 +137,54 @@ public class Wolf extends Animal {
         return best;
     }
 
-    private void attack(World world, Wolf enemy) {
+    private void attack(Wolf enemy) {
         enemy.currentHealth -= 1 + r.nextInt(3);
-        if (enemy.currentHealth <= 0) {
-            enemy.die(world, true);
-        }
     }
 
     private boolean hunt(World world, Location here) {
         Bunny prey = null;
         int min = Integer.MAX_VALUE;
         for (Location l : world.getSurroundingTiles(here, radiusHunt)) {
-            Object o = world.getTile(l);
-            if (o instanceof Bunny) {
-                int d = distanceCalc(here, l);
-                if (d < min) {
-                    prey = (Bunny) o;
-                    min = d;
-                }
+        if (world.getTile(l) instanceof Bunny b) {
+            int d = distanceCalc(here, l);
+            if (d < min) {
+                prey = b;
+                min = d;
             }
         }
-        if (prey == null) {
-            return false;
-        }
-
-        if (min <= 1) {
-            prey.die(world, false);
-            daysWithoutFood = Math.max(0, daysWithoutFood - 3);
-        } else {
-            goFromHereToHere(world, here, world.getLocation(prey));
-        }
-        return true;
+    }
+    if (prey == null) {
+        return false;
     }
 
+    if (min <= 1) {
+        prey.createCarcass(world, prey.isBig); 
+    } else {
+        goFromHereToHere(world, here, world.getLocation(prey));
+    }
+    return true;
+    }
 
     private void followPack(World world, Location here) {
+        Home den = pack.thisDen;
+
+        if (den != null && world.isOnTile(den) && world.getCurrentTime() % 20 >= 15) {
+            goFromHereToHere(world, here, world.getLocation(den));
+            return;
+        }
+
         Wolf mate = pack.nearestMember(world, this);
-        if (mate != null && distanceCalc(here, world.getLocation(mate)) > 2) {
+        if (mate != null && world.isOnTile(mate)
+                && distanceCalc(here, world.getLocation(mate)) > 2) {
             goFromHereToHere(world, here, world.getLocation(mate));
         } else {
-            Move(world);
+            moveAround(world);
         }
     }
-
-
-
+    
     private void tryReproduce(World world, Location here) {
-        if (pack.thisDen == null || !canReproduce() || r.nextInt(100) >= chanceOfBaby) {
+        Home den = pack.thisDen;
+        if (den == null || !world.isOnTile(den) || !canReproduce() || r.nextInt(100) >= chanceOfBaby) {
             return;
         }
         if (distanceCalc(here, world.getLocation(pack.thisDen)) > radiusDen) {
@@ -163,53 +192,14 @@ public class Wolf extends Animal {
         }
 
         Animal partner = findOtherSameAnimal(world);
-        if (partner == null || ((Wolf) partner).pack != pack) {
+        if (!(partner instanceof Wolf w) || w.pack != pack) {
             return; 
-         }
+        }
 
         if (newChild(world)) {
             this.reproduceTimer = cooldown;
             partner.reproduceTimer = cooldown;
         }
-      }
-
-
-      @Override
-      public void sleep(World world) {
-
-        if (!world.isOnTile(this)) {
-            return;
-        }
-        Location here = world.getLocation(this);
-
-        if (pack.thisDen == null|| !world.isOnTile(pack.thisDen)) {
-            if (world.containsNonBlocking(here)) {
-                Move(world);
-                return;
-            }
-            WolfDen den = new WolfDen();
-            world.setTile(here, den);
-            pack.setPackDen(den);
-        }
-        
-        home = pack.thisDen;
-
-        if (!world.isOnTile(home)) {
-            return;
-        } 
-
-        Location denLocation = world.getLocation(home);
-        
-        if (distanceCalc(here, denLocation) <= 1) {
-            world.remove(this);
-        } else {
-            goFromHereToHere(world, here, denLocation);
-        }
     }
     
-    @Override
-      public void die(World world, boolean isBig) {
-         pack.removeFromPack(this);
-         super.die(world, isBig);
-    }
 }
