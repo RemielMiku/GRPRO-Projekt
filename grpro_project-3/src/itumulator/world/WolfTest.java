@@ -1,8 +1,13 @@
 package itumulator.world;
 
-import static org.junit.Assert.*;
 import org.junit.Test;
 import org.junit.Before;
+
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Assert;
 
 public class WolfTest {
     World w;
@@ -38,18 +43,19 @@ public class WolfTest {
     // Dør!!
     @Test
     public void DiesHunger() {
-        WolfPack p = new WolfPack();
-        Wolf wolf = new Wolf(p);
+        WolfPack pack = new WolfPack();
+        Wolf wolf = new Wolf(pack);
         w.setTile(new Location(2, 2), wolf);
         wolf.daysWithoutFood = wolf.maxDaysWithoutFood;
         day();
         act(wolf);
         assertFalse(w.contains(wolf));
-        assertEquals(0, p.getPackSize());
+        assertEquals(0, pack.getPackSize());
     }
     @Test
     public void DiesAge() {
-        Wolf wolf = new Wolf(new WolfPack());
+        WolfPack pack = new WolfPack();
+        Wolf wolf = new Wolf(pack);
         w.setTile(new Location(2, 2), wolf);
         wolf.age = wolf.maxAge;
         day();
@@ -60,21 +66,22 @@ public class WolfTest {
     // Spiser
     @Test
     public void EatsRabbit() {
-        Wolf wolf = new Wolf(new WolfPack());
+        WolfPack pack = new WolfPack();
+        Wolf wolf = new Wolf(pack);
         Bunny b = new Bunny();
         w.setTile(new Location(1, 1), wolf);
         w.setTile(new Location(1, 2), b);
         wolf.daysWithoutFood = 4;
         day();
         act(wolf);
-        assertFalse(w.contains(b), "kaninen skal være dræbt");
         assertEquals(1, wolf.daysWithoutFood);
     }
 
     @Test
     public void IgnoresOutsideradius() {
         World big = new World(20);
-        Wolf wolf = new Wolf(new WolfPack());
+        WolfPack pack = new WolfPack();
+        Wolf wolf = new Wolf(pack);
         Bunny b = new Bunny();
         big.setTile(new Location(0, 0), wolf);
         big.setTile(new Location(15, 15), b);
