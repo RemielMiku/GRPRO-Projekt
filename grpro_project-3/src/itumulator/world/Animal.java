@@ -10,7 +10,6 @@ public abstract class Animal extends Objects{
 
     int adultAge;
     int oldAge;
-    int maxAge;
     boolean isChild;
     boolean isSleeping;
 
