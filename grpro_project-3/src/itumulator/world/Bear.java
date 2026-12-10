@@ -14,7 +14,7 @@ public class Bear extends Carnivore {
     int eatDelay = 3 * World.getTotalDayDuration();
     
 public Bear(Location territory) {
-
+        super();
         this.territory = territory;
         territorySize = 3;
 
@@ -30,16 +30,11 @@ public Bear(Location territory) {
         huntRadius = 15;
 
         maxHealth = 100;
-        currentHealth = maxHealth;
 
         biteSize = 25;
-        daysWithoutFood = 0;
-        maxDaysWithoutFood = 7;
 
         isBig = true;
     }
-
-    
 
     @Override
     public Animal createChild() {
@@ -51,7 +46,7 @@ public Bear(Location territory) {
     }
 
     private boolean isVeryHungry() {
-    return daysWithoutFood >= maxDaysWithoutFood - 2;
+    return currentEnergi <= 20;
 }
 
     private boolean isInsideTerritory(Location location) {
@@ -70,7 +65,7 @@ public Bear(Location territory) {
     }
 
     private boolean canEat() {
-        return daysWithoutFood >= 3;
+        return currentEnergi <= 50;
     }
 
     private void finishMeal() {
@@ -111,6 +106,7 @@ public Bear(Location territory) {
             return;
         }
         world.move(this, valid.get(r.nextInt(valid.size())));
+        currentEnergi =- 1;
     }
 
     private void defendTerritory(World world) {
@@ -120,7 +116,7 @@ public Bear(Location territory) {
             }
             Object obj = world.getTile(loc);
             if (obj instanceof Animal prey && !(prey instanceof Carcass) && !sameAnimal(prey)) {
-                if (daysWithoutFood < 1) {
+                if (currentEnergi >= 40) {
                     prey.currentHealth -= 20;
                 } else {
                     prey.currentHealth = 0;
@@ -141,6 +137,7 @@ public Bear(Location territory) {
         if (napTimer > 0) {
             isSleeping = true;
             napTimer--;
+            currentEnergi =+ 70;
             return;
         }
         isSleeping = false;
@@ -148,7 +145,7 @@ public Bear(Location territory) {
         if (canEat() && eat(world)) {
             return;
         }
-        if (canEat() && daysWithoutFood >= 3 && hunt(world, huntRadius)) {
+        if (canEat() && currentEnergi <= 80 && hunt(world, huntRadius)) {
             return;
         }
 

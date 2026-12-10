@@ -5,6 +5,7 @@ import java.awt.*;
 public class Bunny extends Herbivore{
 
     public Bunny() {
+        super();
         kidsAmount = 2;
         reproduceTimer = 0;
         cooldown = 4;
@@ -13,10 +14,7 @@ public class Bunny extends Herbivore{
         searchRadius = 5;
         chanceOfBaby = 25;
 
-        maxDaysWithoutFood = 3;
-
         maxHealth = 40;
-        currentHealth = maxHealth;
 
         isBig = false;
     }
@@ -33,9 +31,7 @@ public class Bunny extends Herbivore{
 
     @Override
     public Animal createChild(){
-        Bunny baby = new Bunny();
-        baby.age = 0;
-        return baby;
+        return new Bunny();
     }
 
     @Override
