@@ -14,12 +14,10 @@ public class Bear extends Carnivore {
     int eatDelay = 3 * World.getTotalDayDuration();
     
 public Bear(Location territory) {
-        super();
         this.territory = territory;
         territorySize = 3;
 
         adultAge = 10;
-        isChild = true;
         oldAge = 20;
 
         kidsAmount = 2;
@@ -30,6 +28,12 @@ public Bear(Location territory) {
         huntRadius = 15;
 
         maxHealth = 100;
+
+        currentHealth = maxHealth;
+        currentEnergi = maxEnergi;
+        isChild = true;
+        isSleeping = false;
+        age = 0;
 
         biteSize = 25;
 
@@ -45,7 +49,7 @@ public Bear(Location territory) {
         return territory;
     }
 
-    private boolean isVeryHungry() {
+    public boolean isVeryHungry() {
     return currentEnergi <= 20;
 }
 

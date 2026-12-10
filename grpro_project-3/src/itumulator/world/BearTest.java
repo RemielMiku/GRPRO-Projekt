@@ -67,6 +67,7 @@ public class BearTest {
         assertTrue(b.isBig);
         assertEquals(100, b.maxHealth);
         assertEquals(b.maxHealth, b.currentHealth);
+        assertEquals(b.maxEnergi, b.currentEnergi);
         assertEquals(center, b.getTerritory());
     }
 
@@ -103,7 +104,6 @@ public class BearTest {
         w.setDay();                      // tidspunkt 0 = ny dag
         act(other);
         assertEquals(1, other.age);
-        assertEquals(1, other.daysWithoutFood);
     }
 
     @Test
@@ -119,10 +119,11 @@ public class BearTest {
     @Test
     public void LeaveTerritory() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = b.maxDaysWithoutFood - 2;
+        b.currentEnergi = 20;
         boolean leftTerritory = false;
         for (int i = 0; i < 300 && !leftTerritory; i++) {
             current(b);
+            b.isVeryHungry();
             b.moveAround(w);
             leftTerritory = !insideTerritory(w.getLocation(b));
         }
@@ -161,7 +162,7 @@ public class BearTest {
     @Test
     public void KillsAndLeavesCarcass() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 3;
+        b.currentEnergi = 10;
         Bunny bunny = bunnyAt(5, 6);
         day();
         act(b);
@@ -218,7 +219,7 @@ public class BearTest {
     @Test
     public void EatsBerriesAndNaps() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 3;
+        currentEnergi = maxEnergi;
         Bush bush = new Bush();
         w.setTile(new Location(5, 6), bush);
         day();

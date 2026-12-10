@@ -25,7 +25,7 @@ public abstract class Animal extends Objects{
     int maxEnergi;
 
     public Animal(){
-        currentHealth = maxEnergi;
+        currentHealth = maxHealth;
         currentEnergi = maxEnergi;
         isChild = true;
         isSleeping = false;
