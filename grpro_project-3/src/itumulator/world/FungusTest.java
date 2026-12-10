@@ -9,7 +9,7 @@ public class FungusTest {
     World w;
     
     @BeforeEach
-    public void setUp() {
+    public void Start() {
         w = new World(10);
     }
 
