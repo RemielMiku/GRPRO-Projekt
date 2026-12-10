@@ -9,11 +9,9 @@ public class Bear extends Carnivore {
     int territorySize;
     int napTimer;
     int napLength = 20;
-    int huntRadius;
-    int eatCooldown;
-    int eatDelay = 3 * World.getTotalDayDuration();
     
 public Bear(Location territory) {
+    start(100);
         this.territory = territory;
         territorySize = 3;
 
@@ -26,16 +24,6 @@ public Bear(Location territory) {
         cooldown = 2;
         chanceOfBaby = 50;
         searchRadius = 15;
-
-        maxHealth = 100;
-        maxEnergi = 100;
-
-        currentHealth = maxHealth;
-        currentEnergi = maxEnergi;
-        
-        isChild = true;
-        isSleeping = false;
-        age = 0;
 
         biteSize = 25;
 
@@ -52,8 +40,13 @@ public Bear(Location territory) {
     }
 
     public boolean isVeryHungry() {
-    return currentEnergi <= 20;
-}
+        return getEnergy() < 30;
+    }
+
+    @Override
+    protected boolean canGoTo(Location loc) {
+        return isVeryHungry() || isInsideTerritory(loc);
+    }
 
     private boolean isInsideTerritory(Location location) {
         int dx = location.getX() - territory.getX();
@@ -79,7 +72,8 @@ public Bear(Location territory) {
     }
 
     @Override
-    public void consume(World world, Object food) {
+    public void consume(World world, Food food) {
+        gainEnergy(food.nutrition());
         if (food instanceof Bush bush) {
             bush.pick();
         } else {
@@ -91,7 +85,9 @@ public Bear(Location territory) {
     @Override
     public void moveAround(World world) {
         if (isVeryHungry()) {
-            super.findFood(world, searchRadius);   
+            if (!findFood(world, searchRadius)) {
+                super.moveAround(world);
+            } 
             return;
         }
 
@@ -108,25 +104,18 @@ public Bear(Location territory) {
                 valid.add(loc);
             }
         }
-        if (valid.isEmpty()) {
-            return;
+        if (!valid.isEmpty()) {
+            world.move(this, valid.get(r.nextInt(valid.size())));
+            useEnergy(10);
         }
-        world.move(this, valid.get(r.nextInt(valid.size())));
-        currentEnergi -= 1;
     }
 
     private void defendTerritory(World world) {
-        for (Location loc : world.getSurroundingTiles(territory, territorySize)) {
-            if (!isInsideTerritory(loc)) {
-                continue;
-            }
-            Object obj = world.getTile(loc);
-            if (obj instanceof Animal prey && !(prey instanceof Carcass) && !sameAnimal(prey)) {
-                if (currentEnergi >= 40) {
-                    prey.currentHealth -= 20;
-                } else {
-                    prey.currentHealth = 0;
-                }
+         Location here = world.getLocation(this);
+            for (Location loc : world.getSurroundingTiles(here)) {
+                if (isInsideTerritory(loc) && world.getTile(loc) instanceof Animal a && !(a instanceof Carcass) && !sameAnimal(a)) {
+                a.takeDamage(20);
+                return;
             }
         }
     }
@@ -151,7 +140,7 @@ public Bear(Location territory) {
         if (canEat() && eat(world)) {
             return;
         }
-        if (canEat() && hunt(world, huntRadius)) {
+        if (canEat() && hunt(world, searchRadius)) {
             return;
         }
 

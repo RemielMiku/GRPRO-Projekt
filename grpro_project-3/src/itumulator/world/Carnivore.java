@@ -13,7 +13,7 @@ public abstract class Carnivore extends Animal {
 
     protected boolean isPrey(Animal a) {
         return !(a instanceof Carcass) && !sameAnimal(a);
-    }
+    }  
 
     protected boolean hunt(World world, int radius) {
         Location here = world.getLocation(this);
@@ -22,6 +22,7 @@ public abstract class Carnivore extends Animal {
         int min = Integer.MAX_VALUE;
 
         for (Location l : world.getSurroundingTiles(here, radius)) {
+            if (!canGoTo(l)) continue;
             if (world.getTile(l) instanceof Animal a && a != this && isPrey(a)) {
                 int d = distanceCalc(here, l);
                 if (d < min) {
@@ -37,10 +38,9 @@ public abstract class Carnivore extends Animal {
 
         if (min <= 1) {
             prey.createCarcass(world, prey.isBig);
-        } else {
-            goFromHereToHere(world, here, preyLoc);
-        }
-        return true;
+            return true;
+        } 
+        return goFromHereToHere(world, here, preyLoc);
     }
 
     protected boolean findFood(World world, int huntRadius) {
@@ -78,13 +78,12 @@ public abstract class Carnivore extends Animal {
                 return super.eat(world);
             }
 
-            goFromHereToHere(world, here, nearestLoc);
-            return true;
+            return goFromHereToHere(world, here, nearestLoc);
         }
 
         Carcass target = surroundingCarcasses.get(r.nextInt(surroundingCarcasses.size()));
         target.bite(biteSize);
-        currentEnergi = maxEnergi;
+        gainEnergy(target.nutrition());
         onBite(target);
         return true;
     }

@@ -24,8 +24,20 @@ public abstract class Animal extends Objects{
     int currentEnergi;
     int maxEnergi;
 
+
+    protected void start(int maxHealth) {
+        this.maxHealth = maxHealth;
+        currentHealth = maxHealth;
+        maxEnergi = 100;
+        currentEnergi = maxEnergi;
+        isChild = true;
+        isSleeping = false;
+        age = 0;
+    }
+
     public abstract Animal createChild();
 
+    //Fungere som en skabelon over de metoder de felste af dyrene kalder hvert tick.
     @Override
     public void act(World world){
         if (checkDeath(world)){
@@ -37,8 +49,37 @@ public abstract class Animal extends Objects{
         if (world.isNight()){
             nightTimeActivity(world);
         }
+        updateCondition();
         ageCheck();
         super.act(world);
+    }
+
+    public void gainEnergy(int amount) {
+        currentEnergi = Math.min(currentEnergi + amount, maxEnergi);
+    }  
+
+    public void useEnergy(int amount) {
+        currentEnergi = Math.max(currentEnergi- amount, 0);
+    }
+
+    public void takeDamage(int amount) {
+        currentHealth = Math.max(currentHealth - amount, 0);
+    }
+
+    public void heal(int amount) {
+        currentHealth = Math.min(currentHealth + amount, maxHealth);
+    }
+
+    public int getHealth() { 
+        return currentHealth; 
+    }
+
+    protected boolean canGoTo(Location loc) {
+        return true;
+    } 
+
+    public int getEnergy() { 
+        return currentEnergi; 
     }
 
     public Home createHome(){
@@ -67,6 +108,14 @@ public abstract class Animal extends Objects{
 
     boolean canReproduce() {
         return age >= adultAge && reproduceTimer <= 0;
+    }
+
+    private void updateCondition() {
+        if (currentEnergi == 0) {
+            takeDamage(1);      
+        } else if (isSleeping && currentEnergi > 50) {
+            heal(2);            
+        }
     }
 
     public void ageCheck(){
@@ -181,47 +230,48 @@ public abstract class Animal extends Objects{
             return true;
         }
         return false;
-    
-    }public void consume(World world, Object food){
+    }
+
+    public void consume(World world, Food food){
+        gainEnergy(food.nutrition());
         world.delete(food);
     }
 
     public boolean eat(World world) {
         Location nowLocation = world.getLocation(this);
         Location eatLocation = null;
-        int Dist = Integer.MAX_VALUE;
+        Food targetFood = null;
+        int minDistance = Integer.MAX_VALUE;
 
-        for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
-            Object tile = world.getTile(loc);        
-            if (tile == null) {
-                tile = world.getNonBlocking(loc);   
-            }
-            if (tile instanceof Food f && eatable(f)) {
-                int dis = distanceCalc(nowLocation, loc);
-                if (dis < Dist) {
-                    eatLocation = loc;
-                    Dist = dis;
-                }
-            }
-        }
-        if (eatLocation == null) {
-            return false;
+    for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
+        if (!canGoTo(loc)) continue;
+
+        Object tile = world.getTile(loc);
+        if (!(tile instanceof Food f && eatable(f)) && world.containsNonBlocking(loc)) {
+            tile = world.getNonBlocking(loc);
         }
 
-        if (distanceCalc(nowLocation, eatLocation) <= 1) {
-            Object food = world.getTile(eatLocation);
-            if (food == null) {
-                food = world.getNonBlocking(eatLocation);
-            }
-            consume(world, food);
-            if (world.isTileEmpty(eatLocation)) {
-                world.move(this, eatLocation);
-                currentEnergi = maxEnergi;
-            }
-        } else {
-            goFromHereToHere(world, nowLocation, eatLocation);
+        if (tile instanceof Food food && eatable(food)
+                && distanceCalc(nowLocation, loc) < minDistance) {
+            eatLocation = loc;
+            targetFood = food;
+            minDistance = distanceCalc(nowLocation, loc);
         }
-        return true;
+    }
+
+    if (targetFood == null) {
+        return false;
+    }
+
+    if (minDistance > 1) {
+        return goFromHereToHere(world, nowLocation, eatLocation);
+    }
+
+    consume(world, targetFood);
+    if (world.isTileEmpty(eatLocation)) {
+        world.move(this, eatLocation);
+    }
+    return true;
     }
 
     public void sleep(World world){
@@ -291,12 +341,13 @@ public abstract class Animal extends Objects{
         return true;
     }
 
-    public void goFromHereToHere(World world, Location from, Location to){
+    public boolean goFromHereToHere(World world, Location from, Location to){
         List<Location> avalable = new ArrayList<>(world.getEmptySurroundingTiles(from));
         Collections.shuffle(avalable, r);
         Location test = null;
         int distance1 = distanceCalc(from, to);
         for (Location l : avalable){
+            if (canGoTo(from) && !canGoTo(l)) continue;
             int distance2 = distanceCalc(l, to);
             if (distance2 < distance1){
                 test = l;
@@ -305,8 +356,10 @@ public abstract class Animal extends Objects{
         }
         if (test != null){
             world.move(this, test);
-            currentEnergi -=1;
+            useEnergy(1);
+            return true;
         }
+        return false;
     }
 
     private Location findFreeTileNear(World world, Home origin, int maxRadius) {

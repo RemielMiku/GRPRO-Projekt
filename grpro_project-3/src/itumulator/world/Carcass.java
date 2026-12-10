@@ -8,6 +8,11 @@ public class Carcass extends Animal implements Food {
     boolean isBig;
     boolean infected;
 
+    @Override
+    public int nutrition() { 
+        return 25; 
+    }
+
     public Carcass(boolean isBig, boolean infected){
         this.isBig = isBig;
         this.infected = infected;

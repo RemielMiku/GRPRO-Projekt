@@ -109,23 +109,23 @@ public class BearTest {
     @Test
     public void wellFedBearStaysInsideItsTerritory() {
         Bear b = bearAt(center);
-        b.currentEnergi = b.maxEnergi;
         for (int i = 0; i < 300; i++) {
+            b.gainEnergy(100);
             current(b);
             b.moveAround(w);
-            assertTrue(insideTerritory(w.getLocation(b)), "bjørnen forlod territoriet: " + w.getLocation(b));
+            assertTrue(insideTerritory(w.getLocation(b)), "skridt " + i + ", energi " + b.getEnergy() + ", sted " + w.getLocation(b));
         }
     }
 
     @Test
     public void LeaveTerritory() {
         Bear b = bearAt(center);
+        b.useEnergy(80);
+        bunnyAt(1, 9);
+
         boolean leftTerritory = false;
-        Bunny bunny = bunnyAt(1, 9);
-        act(bunny);
         for (int i = 0; i < 300 && !leftTerritory; i++) {
             current(b);
-            b.isVeryHungry();
             b.moveAround(w);
             leftTerritory = !insideTerritory(w.getLocation(b));
         }
@@ -192,7 +192,7 @@ public class BearTest {
         day();
         act(b);
         assertEquals(60 - b.biteSize, carcass.currentHealth);
-        assertEquals(b.maxEnergi, b.currentEnergi);
+        assertEquals(10 + carcass.nutrition(), b.getEnergy());
     }
 
     @Test
@@ -228,7 +228,7 @@ public class BearTest {
         day();
         act(b);
         assertFalse(bush.Berries());
-        assertEquals(b.maxEnergi, b.currentEnergi);
+        assertEquals(10 + bush.nutrition(), b.getEnergy());
         assertEquals(b.napLength, b.napTimer);
     }
 
@@ -241,7 +241,7 @@ public class BearTest {
         w.setTile(new Location(5, 6), bush);
         day();
         act(b);
-        assertEquals(10, b.currentEnergi);
+        assertEquals(9, b.currentEnergi);
         assertFalse(bush.Berries());
     }
 

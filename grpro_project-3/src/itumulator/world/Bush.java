@@ -8,6 +8,11 @@ public class Bush extends Organism implements Food {
     int counter = 0;
     Boolean berries = true;
 
+    @Override
+    public int nutrition() { 
+        return 40; 
+    }
+
     boolean Berries() {
         return berries;
     }

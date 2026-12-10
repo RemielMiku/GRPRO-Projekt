@@ -12,6 +12,11 @@ public class Grass extends Organism implements Food {
     }
 
     @Override
+    public int nutrition() { 
+        return 15; 
+    }
+
+    @Override
     public void dayCounter(World world) {
         super.dayCounter(world);
         if (stepCounter < 5 / spreadRate) {

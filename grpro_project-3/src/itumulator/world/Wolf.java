@@ -8,15 +8,12 @@ public class Wolf extends Carnivore {
    WolfPack pack;
 
    public Wolf(WolfPack pack){
+        start(80);
        this.pack = pack;
         pack.addToPack(this);
 
-        maxHealth = 80;
-        currentHealth = maxHealth;
-
         adultAge = 5;
         oldAge = 25;
-        age = 0;
         maxAge = 30;
 
         kidsAmount = 1;
@@ -25,13 +22,9 @@ public class Wolf extends Carnivore {
         chanceOfBaby = 40;
         searchRadius = 5;
 
-        maxEnergi = 100;
-        currentEnergi = maxEnergi;
-
         biteSize = 15;
 
         isBig = true;
-        isSleeping = false;
    }
    // Animal methods
    @Override 
@@ -105,7 +98,7 @@ public class Wolf extends Carnivore {
         if (distanceCalc(here, denLocation) <= 1) {
             world.remove(this);
             isSleeping = true;
-            currentEnergi = Math.min(currentEnergi + 50, maxEnergi);
+            gainEnergy(5);
         } else {
             goFromHereToHere(world, here, denLocation);
         }
@@ -125,11 +118,11 @@ public class Wolf extends Carnivore {
             return;
         }
 
-        if (currentEnergi > 50) {
+        if (getEnergy() > 50) {
             tryReproduce(world, here);
         }
 
-        if (currentEnergi < 30 && findFood(world, radiusHunt)) {
+        if (getEnergy() < 60 && findFood(world, radiusHunt)) {
             return;
         }
         followPack(world, here);
@@ -151,8 +144,8 @@ public class Wolf extends Carnivore {
     }
 
     private void attack(Wolf enemy) {
-        enemy.currentHealth -= 1 + r.nextInt(3);
-        currentEnergi -= 10;
+        enemy.takeDamage(1 + r.nextInt(3));
+        useEnergy(2);
     }
 
     private void followPack(World world, Location here) {
@@ -189,8 +182,8 @@ public class Wolf extends Carnivore {
         if (newChild(world)) {
             this.reproduceTimer = cooldown;
             partner.reproduceTimer = cooldown;
-            this.currentEnergi -= 30;
-            partner.currentEnergi -= 30;
+            this.useEnergy(30);
+            partner.useEnergy(30);
         }
     }
     
