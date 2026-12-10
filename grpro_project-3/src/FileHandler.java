@@ -174,12 +174,11 @@ public class FileHandler {
         if (center == null) {
             center = randomFreeLocation(world, false, "bear");
         }
-        Location spot = center;
 
         if (!world.isTileEmpty(center)) {
-            spot = CloseFreeLocation(world, center, 5, "bear");
+            center = CloseFreeLocation(world, center, 5, "bear");
         }
-        world.setTile(spot, new Bear(center));
+        world.setTile(center, new Bear(center));
     }
 
     // Finds a nearby free location within a given radius, or returns a random free location if none are found.

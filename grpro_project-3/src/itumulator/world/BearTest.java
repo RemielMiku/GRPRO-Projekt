@@ -109,6 +109,7 @@ public class BearTest {
     @Test
     public void wellFedBearStaysInsideItsTerritory() {
         Bear b = bearAt(center);
+        b.currentEnergi = b.maxEnergi;
         for (int i = 0; i < 300; i++) {
             current(b);
             b.moveAround(w);
@@ -119,8 +120,8 @@ public class BearTest {
     @Test
     public void LeaveTerritory() {
         Bear b = bearAt(center);
-        b.currentEnergi = 20;
         boolean leftTerritory = false;
+        Bunny bunny = bunnyAt(7, 2);
         for (int i = 0; i < 300 && !leftTerritory; i++) {
             current(b);
             b.isVeryHungry();
@@ -131,11 +132,12 @@ public class BearTest {
     }
 
     @Test
-    public void OutsideTerritory() {
+    public void bunnyOutsideTerritory() {
         Bear b = bearAt(center);
-        Bunny bunny = bunnyAt(7, 2);
-        day();
+        b.currentEnergi = b.maxEnergi;
+        Bunny bunny = bunnyAt(1, 9);
         act(b);
+        day();
         assertEquals(40, bunny.currentHealth);
     }
 
@@ -173,7 +175,7 @@ public class BearTest {
     @Test
     public void NotHungryEnough() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 2;
+        b.currentEnergi = b.maxEnergi;
         Bunny bunny = bunnyAt(5, 6);
         day();
         act(b);
@@ -183,19 +185,19 @@ public class BearTest {
     @Test
     public void Bites() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 3;
+        b.currentEnergi = 10;
         Carcass carcass = new Carcass(false, false);
         w.setTile(new Location(5, 6), carcass);
         day();
         act(b);
         assertEquals(60 - b.biteSize, carcass.currentHealth);
-        assertEquals(0, b.daysWithoutFood);
+        assertEquals(b.maxEnergi, b.currentEnergi);
     }
 
     @Test
     public void bearNaps() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 3;
+        b.currentEnergi = 20;
         Carcass carcass = new Carcass(false, false);
         carcass.currentHealth = 10;
         w.setTile(new Location(5, 6), carcass);
@@ -219,26 +221,26 @@ public class BearTest {
     @Test
     public void EatsBerriesAndNaps() {
         Bear b = bearAt(center);
-        currentEnergi = maxEnergi;
+        b.currentEnergi = 10;
         Bush bush = new Bush();
         w.setTile(new Location(5, 6), bush);
         day();
         act(b);
         assertFalse(bush.Berries());
-        assertEquals(0, b.daysWithoutFood);
+        assertEquals(b.maxEnergi, b.currentEnergi);
         assertEquals(b.napLength, b.napTimer);
     }
 
     @Test
     public void bearIgnoresABushWithoutBerries() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = 3;
+        b.currentEnergi = 10;
         Bush bush = new Bush();
         bush.pick();
         w.setTile(new Location(5, 6), bush);
         day();
         act(b);
-        assertEquals(3, b.daysWithoutFood);
+        assertEquals(10, b.currentEnergi);
         assertFalse(bush.Berries());
     }
 
@@ -270,7 +272,7 @@ public class BearTest {
         Bear b = bearAt(center);
         b.age = b.adultAge;
         b.ageCheck();
-        b.daysWithoutFood = b.maxDaysWithoutFood;
+        b.currentEnergi = 0;
         day();
         act(b);
         assertFalse(w.contains(b));
@@ -283,7 +285,7 @@ public class BearTest {
     @Test
     public void LeavesCarcassChild() {
         Bear b = bearAt(center);
-        b.daysWithoutFood = b.maxDaysWithoutFood;
+        b.currentEnergi = 0;
         day();
         act(b);
         assertEquals(1, count(Carcass.class));
@@ -297,7 +299,7 @@ public class BearTest {
     @Test
     public void DiesOfAge() {
         Bear b = bearAt(center);
-        b.age = b.oldAge;
+        b.age = b.maxAge;
         day();
         act(b);
         assertFalse(w.contains(b));

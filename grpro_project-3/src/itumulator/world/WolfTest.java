@@ -3,13 +3,8 @@ package itumulator.world;
 import org.junit.Test;
 import org.junit.Before;
 
-import org.junit.Assert.assertTrue;
-import org.junit.Assert.assertFalse;
-import org.junit.Assert.assertEquals;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.Assert;
@@ -51,7 +46,7 @@ public class WolfTest {
         WolfPack pack = new WolfPack();
         Wolf wolf = new Wolf(pack);
         w.setTile(new Location(2, 2), wolf);
-        wolf.daysWithoutFood = wolf.maxDaysWithoutFood;
+        wolf.currentEnergi = 0;
         day();
         act(wolf);
         assertFalse(w.contains(wolf));
@@ -63,13 +58,14 @@ public class WolfTest {
     public void EatsRabbit() {
         WolfPack pack = new WolfPack();
         Wolf wolf = new Wolf(pack);
+        wolf.currentEnergi = 20;
         Bunny b = new Bunny();
         w.setTile(new Location(1, 1), wolf);
         w.setTile(new Location(1, 2), b);
-        wolf.daysWithoutFood = 4;
         day();
         act(wolf);
-        assertEquals(4, wolf.daysWithoutFood);
+        act(wolf);
+        assertEquals(wolf.maxEnergi, wolf.currentEnergi);
     }
 
     @Test
@@ -80,7 +76,7 @@ public class WolfTest {
         Bunny b = new Bunny();
         big.setTile(new Location(0, 0), wolf);
         big.setTile(new Location(15, 15), b);
-        wolf.daysWithoutFood = 3;
+        wolf.currentEnergi = 20;
         big.setDay();
         big.step();
         big.setCurrentLocation(big.getLocation(wolf));
@@ -104,11 +100,10 @@ public class WolfTest {
     @Test
     public void ageAndHungerIncrease() {
         Wolf a = new Wolf(new WolfPack());
-        w.setTile(new Location(2, 2), a);
-        w.setDay();               // tidspunkt 0 = ny dag
+        w.setTile(new Location(4, 4), a);
+        w.setDay();                      // tidspunkt 0 = ny dag
         act(a);
         assertEquals(1, a.age);
-        assertEquals(1, a.daysWithoutFood);
     }
 
 

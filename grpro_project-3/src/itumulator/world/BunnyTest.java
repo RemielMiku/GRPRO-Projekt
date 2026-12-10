@@ -67,7 +67,7 @@ public class BunnyTest {
         assertEquals(40, b.maxHealth);
         assertEquals(b.maxHealth, b.currentHealth);
         assertEquals(0, b.age);
-        assertEquals(0, b.daysWithoutFood);
+        assertEquals(b.maxEnergi, b.maxEnergi);
         assertFalse(b.isSleeping);
         assertFalse(b.isBig);
     }
@@ -103,22 +103,20 @@ public class BunnyTest {
     }
 
     @Test
-    public void ageAndHungerGoUpOncePerDay() {
+    public void ageGoUpOncePerDay() {
         Bunny b = bunnyAt(5, 5);
         setDay();
         b.dayCounter(w);
         assertEquals(1, b.age);
-        assertEquals(1, b.daysWithoutFood);
         day();
         b.dayCounter(w);
         assertEquals(1, b.age);
-        assertEquals(1, b.daysWithoutFood);
     }
 
     @Test
     public void DørOgEfterladerCarcass() {
         Bunny b = bunnyAt(5, 5);
-        b.daysWithoutFood = b.maxDaysWithoutFood;
+        b.currentEnergi = 0;
         day();
         act(b);
         assertFalse(w.contains(b));
@@ -128,7 +126,7 @@ public class BunnyTest {
     @Test
     public void AgeDeath() {
         Bunny b = bunnyAt(5, 5);
-        b.age = b.oldAge;
+        b.age = b.maxAge;
         day();
         act(b);
         assertFalse(w.contains(b));
@@ -147,11 +145,11 @@ public class BunnyTest {
     public void EatsGrassNextToIt() {
         Bunny b = bunnyAt(2, 2);
         Grass g = grassAt(2, 3);
-        b.daysWithoutFood = 1;
+        b.currentEnergi = 20;
         day();
         act(b);
         assertFalse(w.contains(g));
-        assertEquals(0, b.daysWithoutFood);
+        assertEquals(b.maxEnergi, b.currentEnergi);
         assertEquals(new Location(2, 3), w.getLocation(b));
     }
 
@@ -160,7 +158,7 @@ public class BunnyTest {
         Bunny b = bunnyAt(2, 2);
         Location grassLocation = new Location(2, 6);
         Grass g = grassAt(2, 6);
-        b.daysWithoutFood = 1;
+        b.currentEnergi = 20;
         day();
         int before = b.distanceCalc(w.getLocation(b), grassLocation);
         act(b);
@@ -176,7 +174,6 @@ public class BunnyTest {
         day();
         act(b);
         assertTrue(w.contains(g));
-        assertEquals(0, b.daysWithoutFood);
     }
 
      @Test

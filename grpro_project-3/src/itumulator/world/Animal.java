@@ -24,14 +24,6 @@ public abstract class Animal extends Objects{
     int currentEnergi;
     int maxEnergi;
 
-    public Animal(){
-        currentHealth = maxHealth;
-        currentEnergi = maxEnergi;
-        isChild = true;
-        isSleeping = false;
-        age = 0;
-    }
-
     public abstract Animal createChild();
 
     @Override
@@ -88,6 +80,8 @@ public abstract class Animal extends Objects{
             isChild = false;
             maxEnergi = 80;
         }
+
+        currentEnergi = Math.min(currentEnergi, maxEnergi);
     }
 
     @Override 
@@ -130,7 +124,7 @@ public abstract class Animal extends Objects{
                 }       
             Location one = list.get(r.nextInt(list.size()));
             world.move(this, one);
-            currentEnergi =- 1;
+            currentEnergi -= 1;
     }
 
     public int distanceCalc(Location a, Location b){
@@ -146,8 +140,8 @@ public abstract class Animal extends Objects{
             if (newChild(world)){
                 this.reproduceTimer = cooldown;
                 partner.reproduceTimer = cooldown;
-                this.currentEnergi =- 10;
-                partner.currentEnergi =- 10;
+                this.currentEnergi -= 10;
+                partner.currentEnergi -= 10;
             }
         }
     }
@@ -243,7 +237,7 @@ public abstract class Animal extends Objects{
         if (distanceCalc(nowLocation, homeLocation) <= 1){
             world.remove(this);
             isSleeping = true;
-            currentEnergi =+ 20;
+            currentEnergi += 20;
         } else {
             goFromHereToHere(world, nowLocation, homeLocation);
         }
@@ -311,7 +305,7 @@ public abstract class Animal extends Objects{
         }
         if (test != null){
             world.move(this, test);
-            currentEnergi =-1;
+            currentEnergi -=1;
         }
     }
 

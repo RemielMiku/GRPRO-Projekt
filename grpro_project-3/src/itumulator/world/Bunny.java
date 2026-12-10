@@ -10,12 +10,20 @@ public class Bunny extends Herbivore{
         reproduceTimer = 0;
         cooldown = 4;
         adultAge = 2;
-        oldAge = 15;
+        oldAge = 10;
+        maxAge = 15;
         searchRadius = 5;
         chanceOfBaby = 25;
 
         maxHealth = 40;
+        currentHealth = maxHealth;
 
+        maxEnergi = 100;
+        currentEnergi = maxEnergi;
+
+        isChild = true;
+        isSleeping = false;
+        age = 0;
         isBig = false;
     }
 

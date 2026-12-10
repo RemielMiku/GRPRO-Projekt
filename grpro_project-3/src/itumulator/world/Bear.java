@@ -19,18 +19,20 @@ public Bear(Location territory) {
 
         adultAge = 10;
         oldAge = 20;
+        maxAge = 30;
 
         kidsAmount = 2;
         reproduceTimer = 0;
         cooldown = 2;
         chanceOfBaby = 50;
-        searchRadius = 5;
-        huntRadius = 15;
+        searchRadius = 15;
 
         maxHealth = 100;
+        maxEnergi = 100;
 
         currentHealth = maxHealth;
         currentEnergi = maxEnergi;
+        
         isChild = true;
         isSleeping = false;
         age = 0;
@@ -72,7 +74,7 @@ public Bear(Location territory) {
         return currentEnergi <= 50;
     }
 
-    private void finishMeal() {
+    public void finishMeal() {
         napTimer = napLength;
     }
 
@@ -89,7 +91,7 @@ public Bear(Location territory) {
     @Override
     public void moveAround(World world) {
         if (isVeryHungry()) {
-            super.moveAround(world);   
+            super.findFood(world, searchRadius);   
             return;
         }
 
@@ -110,7 +112,7 @@ public Bear(Location territory) {
             return;
         }
         world.move(this, valid.get(r.nextInt(valid.size())));
-        currentEnergi =- 1;
+        currentEnergi -= 1;
     }
 
     private void defendTerritory(World world) {
@@ -141,7 +143,7 @@ public Bear(Location territory) {
         if (napTimer > 0) {
             isSleeping = true;
             napTimer--;
-            currentEnergi =+ 70;
+            currentEnergi = Math.min(currentEnergi + 70, maxEnergi);
             return;
         }
         isSleeping = false;
@@ -149,7 +151,7 @@ public Bear(Location territory) {
         if (canEat() && eat(world)) {
             return;
         }
-        if (canEat() && currentEnergi <= 80 && hunt(world, huntRadius)) {
+        if (canEat() && hunt(world, huntRadius)) {
             return;
         }
 
