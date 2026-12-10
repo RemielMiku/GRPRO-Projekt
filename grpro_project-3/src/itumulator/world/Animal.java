@@ -30,6 +30,7 @@ public abstract class Animal extends Objects{
         currentEnergi = maxEnergi;
         isChild = true;
         isSleeping = false;
+        age = 0;
     }
 
     public abstract Animal createChild();

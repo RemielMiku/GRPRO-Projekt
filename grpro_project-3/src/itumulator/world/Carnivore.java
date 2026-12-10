@@ -84,7 +84,7 @@ public abstract class Carnivore extends Animal {
 
         Carcass target = surroundingCarcasses.get(r.nextInt(surroundingCarcasses.size()));
         target.bite(biteSize);
-        daysWithoutFood = 0;
+        currentEnergi = maxEnergi;
         onBite(target);
         return true;
     }

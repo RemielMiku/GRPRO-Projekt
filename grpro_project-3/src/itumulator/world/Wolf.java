@@ -24,17 +24,15 @@ public class Wolf extends Carnivore {
         searchRadius = 5;
 
         biteSize = 15;
-        daysWithoutFood = 0;
-        maxDaysWithoutFood = 5;
 
         isBig = true;
         isSleeping = false;
    }
    // Animal methods
    @Override 
-   public Animal createChild(){
+    public Animal createChild(){
        return new Wolf(pack);
-   }
+    }
 
    @Override
         protected boolean isPrey(Animal prey) {
@@ -102,6 +100,7 @@ public class Wolf extends Carnivore {
         if (distanceCalc(here, denLocation) <= 1) {
             world.remove(this);
             isSleeping = true;
+            currentEnergi =+ 50;
         } else {
             goFromHereToHere(world, here, denLocation);
         }
@@ -121,11 +120,11 @@ public class Wolf extends Carnivore {
             return;
         }
 
-        if (daysWithoutFood < 2) {
+        if (currentEnergi > 50) {
             tryReproduce(world, here);
         }
 
-        if (daysWithoutFood >= 1 && findFood(world, radiusHunt)) {
+        if (currentEnergi < 30 && findFood(world, radiusHunt)) {
             return;
         }
         followPack(world, here);
@@ -148,6 +147,7 @@ public class Wolf extends Carnivore {
 
     private void attack(Wolf enemy) {
         enemy.currentHealth -= 1 + r.nextInt(3);
+        currentEnergi =- 10;
     }
 
     private void followPack(World world, Location here) {
@@ -184,6 +184,8 @@ public class Wolf extends Carnivore {
         if (newChild(world)) {
             this.reproduceTimer = cooldown;
             partner.reproduceTimer = cooldown;
+            this.currentEnergi =- 30;
+            partner.currentEnergi =- 30;
         }
     }
     
