@@ -67,8 +67,11 @@ public class Carcass extends Animal implements Food {
         if (currentHealth <= 0){
             if (infected){
                 Location loc = world.getLocation(this);
-                if (world.containsNonBlocking(loc)){
+                if (world.containsNonBlocking(loc) && world.getNonBlocking(loc) instanceof Grass){
                     world.delete(world.getNonBlocking(loc));
+                } else {
+                    world.delete(this);
+                    return;
                 }
                 world.setTile(loc, new Fungus(isBig));
             }

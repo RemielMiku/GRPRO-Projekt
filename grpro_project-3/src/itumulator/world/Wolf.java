@@ -23,6 +23,7 @@ public class Wolf extends Carnivore {
         chanceOfBaby = 40;
         searchRadius = 5;
 
+        biteSize = 15;
         daysWithoutFood = 0;
         maxDaysWithoutFood = 5;
 

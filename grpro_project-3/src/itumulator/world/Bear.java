@@ -1,8 +1,8 @@
 package itumulator.world;
+import itumulator.executable.DisplayInformation;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-import itumulator.executable.DisplayInformation;
 
 public class Bear extends Carnivore {
     private Location territory;
@@ -10,6 +10,8 @@ public class Bear extends Carnivore {
     int napTimer;
     int napLength = 20;
     int huntRadius;
+    int eatCooldown;
+    int eatDelay = 3 * World.getTotalDayDuration();
     
 public Bear(Location territory) {
 
@@ -30,6 +32,7 @@ public Bear(Location territory) {
         maxHealth = 100;
         currentHealth = maxHealth;
 
+        biteSize = 25;
         daysWithoutFood = 0;
         maxDaysWithoutFood = 7;
 
@@ -66,14 +69,22 @@ public Bear(Location territory) {
         return super.eatable(food);
     }
 
+    private boolean canEat() {
+        return daysWithoutFood >= 3;
+    }
+
+    private void finishMeal() {
+        napTimer = napLength;
+    }
+
     @Override
     public void consume(World world, Object food) {
         if (food instanceof Bush bush) {
-            bush.pick(); 
+            bush.pick();
         } else {
             world.delete(food);
         }
-        napTimer = napLength;
+        finishMeal();
     }
 
     @Override
@@ -108,7 +119,7 @@ public Bear(Location territory) {
                 continue;
             }
             Object obj = world.getTile(loc);
-            if (obj instanceof Animal prey && !sameAnimal(prey)) {
+            if (obj instanceof Animal prey && !(prey instanceof Carcass) && !sameAnimal(prey)) {
                 if (daysWithoutFood < 1) {
                     prey.currentHealth -= 20;
                 } else {
@@ -118,7 +129,15 @@ public Bear(Location territory) {
         }
     }
 
+    @Override
+    protected void onBite(Carcass target) {
+        if (target.currentHealth <= 0) {
+            finishMeal();
+        }
+    }
+
     private void bearRoutine(World world) {
+
         if (napTimer > 0) {
             isSleeping = true;
             napTimer--;
@@ -126,12 +145,16 @@ public Bear(Location territory) {
         }
         isSleeping = false;
 
-        if (isVeryHungry() && findFood(world, huntRadius)) {
+        if (canEat() && eat(world)) {
+            return;
+        }
+        if (canEat() && daysWithoutFood >= 3 && hunt(world, huntRadius)) {
             return;
         }
 
         defendTerritory(world);
-        super.dayTimeActivity(world);
+        moveAround(world);
+        reproduce(world, findOtherSameAnimal(world));
     }
 
     @Override

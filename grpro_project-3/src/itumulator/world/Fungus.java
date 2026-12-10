@@ -35,13 +35,17 @@ public class Fungus extends Organism {
     }
 
     public void infest(World world){
-        ArrayList<Carcass> Carcasses = nearbyCarcasses(world, getLocation());
-        if (stepCounter>=spreadStep) {
-            if (Carcasses.isEmpty()){
-            world.delete(this);
+        if (!world.contains(this) || !world.isOnTile(this)) {
             return;
+        }
+
+        ArrayList<Carcass> carcasses = nearbyCarcasses(world, world.getLocation(this));
+        if (stepCounter >= spreadStep) {
+            if (carcasses.isEmpty()) {
+                world.delete(this);
+                return;
             }
-            for (Carcass c : Carcasses){
+            for (Carcass c : carcasses) {
                 c.infect();
             }
             stepCounter = 0;
