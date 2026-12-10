@@ -1,6 +1,9 @@
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.world.*;
+import itumulator.world.Bear;
+import itumulator.world.Bunny;
+
 import java.awt.Color;
 import java.io.IOException;
 import java.nio.file.*;

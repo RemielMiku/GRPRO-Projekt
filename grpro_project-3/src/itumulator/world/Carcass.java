@@ -1,6 +1,7 @@
 package itumulator.world;
 
 import itumulator.executable.DisplayInformation;
+
 import java.awt.*;
 
 public class Carcass extends Animal implements Food {

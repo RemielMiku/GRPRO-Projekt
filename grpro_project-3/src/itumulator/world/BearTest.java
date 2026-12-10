@@ -121,7 +121,8 @@ public class BearTest {
     public void LeaveTerritory() {
         Bear b = bearAt(center);
         boolean leftTerritory = false;
-        Bunny bunny = bunnyAt(7, 2);
+        Bunny bunny = bunnyAt(1, 9);
+        act(bunny);
         for (int i = 0; i < 300 && !leftTerritory; i++) {
             current(b);
             b.isVeryHungry();

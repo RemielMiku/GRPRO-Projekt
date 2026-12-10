@@ -1,5 +1,4 @@
 package itumulator.world;
-
 import itumulator.executable.DisplayInformation;
 import java.awt.*;
 import java.util.ArrayList;

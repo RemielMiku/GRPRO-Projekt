@@ -1,4 +1,9 @@
 import itumulator.world.*;
+import itumulator.world.Bear;
+import itumulator.world.Bunny;
+import itumulator.world.Carcass;
+import itumulator.world.Wolf;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
