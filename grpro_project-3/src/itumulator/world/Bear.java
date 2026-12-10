@@ -14,7 +14,7 @@ public class Bear extends Carnivore {
     int eatDelay = 3 * World.getTotalDayDuration();
     
 public Bear(Location territory) {
-
+        super();
         this.territory = territory;
         territorySize = 3;
 
@@ -33,8 +33,6 @@ public Bear(Location territory) {
         currentHealth = maxHealth;
 
         biteSize = 25;
-        daysWithoutFood = 0;
-        maxDaysWithoutFood = 7;
 
         isBig = true;
     }
