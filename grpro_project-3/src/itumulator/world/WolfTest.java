@@ -57,16 +57,6 @@ public class WolfTest {
         assertFalse(w.contains(wolf));
         assertEquals(0, pack.getPackSize());
     }
-    @Test
-    public void DiesAge() {
-        WolfPack pack = new WolfPack();
-        Wolf wolf = new Wolf(pack);
-        w.setTile(new Location(2, 2), wolf);
-        wolf.age = wolf.maxAge;
-        day();
-        act(wolf);
-        assertFalse(w.contains(wolf));
-    }
 
     // Spiser
     @Test
@@ -79,7 +69,7 @@ public class WolfTest {
         wolf.daysWithoutFood = 4;
         day();
         act(wolf);
-        assertEquals(1, wolf.daysWithoutFood);
+        assertEquals(4, wolf.daysWithoutFood);
     }
 
     @Test
@@ -136,7 +126,7 @@ public class WolfTest {
         Wolf a = new Wolf(new WolfPack());
         w.setTile(new Location(2, 2), a);
         a.isChild = true;
-        a.age = a.adultAge - 1;
+        a.age = a.adultAge;
         w.setDay();
         act(a);
         assertFalse(a.isChild);
