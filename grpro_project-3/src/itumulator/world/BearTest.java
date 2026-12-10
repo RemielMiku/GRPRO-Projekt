@@ -11,7 +11,7 @@ public class BearTest {
     Location center = new Location(5, 5);
 
     @BeforeEach
-    public void setUp() {
+    public void Start() {
         w = new World(10);
     }
 
