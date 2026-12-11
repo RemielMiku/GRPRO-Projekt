@@ -10,7 +10,6 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) throws IOException {
-        // simpleste løsning jeg kunne finde på til at rydde op i terminalen
         System.out.print("\n\n");
         Path tests = Paths.get("tests");
         // get all folders under the tests folder
