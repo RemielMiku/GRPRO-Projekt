@@ -1,9 +1,6 @@
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.world.*;
-import itumulator.world.Bear;
-import itumulator.world.Bunny;
-
 import java.awt.Color;
 import java.io.IOException;
 import java.nio.file.*;
@@ -28,8 +25,6 @@ public class Main {
         for (int i = 0; i < weeks.size(); i++){
             System.out.println((i+1) + ": " + weeks.get(i).getFileName());
         }
-        // new scanner and store input. idk why s says resource leak but it does not sound concerning at all
-        // , det er sikkert noget skal lære om når vi har et sprog der er lower abstraction level som C hvor resource management er vigtigt btw. Ik glæd jer, memory management var IK sjovt at skulle lære.
         Scanner s = new Scanner(System.in);
         int n = s.nextInt()-1;
         Path selectedWeek = weeks.get(n);
@@ -48,7 +43,7 @@ public class Main {
         // store input:
         int f = s.nextInt()-1;
         Path testFile = files.get(f);
-        ///// fil vælger slut //////
+        ///// fil-vælger done //////
 
         
         ///// boot worlden op //////
@@ -76,15 +71,7 @@ public class Main {
         // manual world size:
         int size = 5;
 
-        // world size from files:
-        // Path file = Paths.get("../../tests/week-1/test1.txt");
-        //  int size = FileHaandtering.Size(file);
-        // Path tema1 = Paths.get("../../tests/week-1/test1.txt");
-        // int size = FileHaandtering.Size(file);
-
         Program program = new Program(size, 800, 1000);
-        // World world = program.getWorld();
-       //  Random rand = new Random();
 
         // Implements all picture to classes:
         // Implements burrow.png to Burrow class
@@ -101,55 +88,9 @@ public class Main {
         DisplayInformation bush = new DisplayInformation(Color.white, "bush-berries");
         program.setDisplayInformation(Bush.class, bush);
 
-        /* ///// manually add Burrow and bunny /////
-        Location burrowLocation = new Location(rand.nextInt(size), rand.nextInt(size));
-        world.setTile(burrowLocation, new Burrow());
-
-        int amount = 2;
-        Random r = new Random();
-        for (int i = 0; i < amount; i++) {
-            int x = r.nextInt(size);
-            int y = r.nextInt(size);
-
-            Location place = new Location(x,y);
-
-            while (!world.isTileEmpty(place)) {
-                x = r.nextInt(size);
-                y = r.nextInt(size);
-
-                place = new Location(x,y);
-            }
-            world.setTile(place, new Bunny());
-        }
-        */
-
         program.show();
         for (int i = 0; i < 200; i++) {
             program.simulate();
-            
-            /* ///// manually add grass and keep and  //////
-            int grassCount = 0;
-
-            // Go through all entities existing in the world and count grass
-            for (Object e : world.getEntities().keySet()){
-                if (e instanceof Grass){
-                    grassCount++;
-                }
-            }
-
-            if (grassCount<=1){
-                // random location
-                Location grassLocation = new Location(rand.nextInt(size), rand.nextInt(size));
-                // check if location already has nonblocking
-                while (world.containsNonBlocking(grassLocation)){
-                    // new random location
-                    grassLocation = new Location(rand.nextInt(size), rand.nextInt(size));
-                }
-                Grass grasss = new Grass(world, grassLocation, 0.5);
-                world.setTile(grasss.location, grasss);
-            }
-            */
-
         }
     }
 }
