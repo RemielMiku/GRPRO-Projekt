@@ -6,14 +6,16 @@ import java.util.ArrayList;
 public class Fungus extends Organism {
     boolean isBig;
     int spreadStep;
+    int maxStepsWithoutCarcass;
+    int stepsWithoutCarcass;
     int spreadRadius = 3; /// can spread to carcasses within a radius of 3
 
     public Fungus(boolean isBig){
         this.isBig = isBig;
         if (isBig) {
-            spreadStep = 104;
+            maxStepsWithoutCarcass = 100;
         } else {
-            spreadStep = 20;
+            maxStepsWithoutCarcass = 20;
         }
     }
 
@@ -39,11 +41,16 @@ public class Fungus extends Organism {
         }
 
         ArrayList<Carcass> carcasses = nearbyCarcasses(world, world.getLocation(this));
-        if (stepCounter >= spreadStep) {
-            if (carcasses.isEmpty()) {
-                world.delete(this);
+        if (carcasses.isEmpty()) {
+                stepsWithoutCarcass++;
+                if (stepsWithoutCarcass >= maxStepsWithoutCarcass) {
+                    world.delete(this);
+                }
                 return;
             }
+        stepsWithoutCarcass = 0;
+        
+        if (stepCounter >= spreadStep) {
             for (Carcass c : carcasses) {
                 c.infect();
             }

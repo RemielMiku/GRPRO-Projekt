@@ -18,10 +18,6 @@ public class WolfPack {
         return packMembers.size();
     }
 
-    List<Wolf> getPackMembers() {
-        return packMembers;
-    }
-
     void setPackDen(WolfDen den) {
         thisDen = den;
     }
