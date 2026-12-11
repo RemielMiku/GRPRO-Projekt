@@ -98,7 +98,6 @@ public class Wolf extends Carnivore {
         if (distanceCalc(here, denLocation) <= 1) {
             world.remove(this);
             isSleeping = true;
-            gainEnergy(10);
             if (getEnergy() > 50){
                 heal(10);
             }
@@ -121,7 +120,7 @@ public class Wolf extends Carnivore {
             return;
         }
 
-        if (getEnergy() > 50) {
+        if (getEnergy() > 60) {
             tryReproduce(world, here);
         }
 
