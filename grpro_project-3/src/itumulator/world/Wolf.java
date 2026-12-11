@@ -98,7 +98,10 @@ public class Wolf extends Carnivore {
         if (distanceCalc(here, denLocation) <= 1) {
             world.remove(this);
             isSleeping = true;
-            gainEnergy(5);
+            gainEnergy(10);
+            if (getEnergy() > 50){
+                heal(10);
+            }
         } else {
             goFromHereToHere(world, here, denLocation);
         }
@@ -122,7 +125,7 @@ public class Wolf extends Carnivore {
             tryReproduce(world, here);
         }
 
-        if (getEnergy() < 60 && findFood(world, radiusHunt)) {
+        if (getEnergy() < maxEnergi && findFood(world, radiusHunt)) {
             return;
         }
         followPack(world, here);
@@ -144,7 +147,7 @@ public class Wolf extends Carnivore {
     }
 
     private void attack(Wolf enemy) {
-        enemy.takeDamage(1 + r.nextInt(3));
+        enemy.takeDamage(10 + r.nextInt(3));
         useEnergy(2);
     }
 
@@ -182,8 +185,8 @@ public class Wolf extends Carnivore {
         if (newChild(world)) {
             this.reproduceTimer = cooldown;
             partner.reproduceTimer = cooldown;
-            this.useEnergy(30);
-            partner.useEnergy(30);
+            this.useEnergy(20);
+            partner.useEnergy(20);
         }
     }
     
