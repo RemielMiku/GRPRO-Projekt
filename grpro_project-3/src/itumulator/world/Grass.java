@@ -13,7 +13,7 @@ public class Grass extends Organism implements Food {
 
     @Override
     public int nutrition() { 
-        return 15; 
+        return 30; 
     }
 
     @Override

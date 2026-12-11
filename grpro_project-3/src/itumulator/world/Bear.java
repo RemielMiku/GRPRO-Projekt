@@ -106,7 +106,7 @@ public Bear(Location territory) {
         }
         if (!valid.isEmpty()) {
             world.move(this, valid.get(r.nextInt(valid.size())));
-            useEnergy(10);
+            useEnergy(1);
         }
     }
 
@@ -115,6 +115,7 @@ public Bear(Location territory) {
             for (Location loc : world.getSurroundingTiles(here)) {
                 if (isInsideTerritory(loc) && world.getTile(loc) instanceof Animal a && !(a instanceof Carcass) && !sameAnimal(a)) {
                 a.takeDamage(20);
+                useEnergy(1);
                 return;
             }
         }
@@ -132,7 +133,10 @@ public Bear(Location territory) {
         if (napTimer > 0) {
             isSleeping = true;
             napTimer--;
-            currentEnergi = Math.min(currentEnergi + 70, maxEnergi);
+            gainEnergy(10);
+                if (getEnergy() > 50){
+                    heal(10);
+                }
             return;
         }
         isSleeping = false;

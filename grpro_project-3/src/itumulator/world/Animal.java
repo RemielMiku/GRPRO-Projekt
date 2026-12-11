@@ -111,10 +111,8 @@ public abstract class Animal extends Objects{
     }
 
     private void updateCondition() {
-        if (currentEnergi == 0) {
-            takeDamage(1);      
-        } else if (isSleeping && currentEnergi > 50) {
-            heal(2);            
+        if (isSleeping && currentEnergi > 50) {
+            heal(2);
         }
     }
 
@@ -149,7 +147,7 @@ public abstract class Animal extends Objects{
             return; 
         }
         boolean usedMove = false;
-        if (currentEnergi <= 40){
+        if (currentEnergi < maxEnergi - 10){
             usedMove = eat(world);
         }
         if (!usedMove){
@@ -173,7 +171,7 @@ public abstract class Animal extends Objects{
                 }       
             Location one = list.get(r.nextInt(list.size()));
             world.move(this, one);
-            currentEnergi -= 1;
+            useEnergy(1);
     }
 
     public int distanceCalc(Location a, Location b){
@@ -189,8 +187,8 @@ public abstract class Animal extends Objects{
             if (newChild(world)){
                 this.reproduceTimer = cooldown;
                 partner.reproduceTimer = cooldown;
-                this.currentEnergi -= 10;
-                partner.currentEnergi -= 10;
+                this.useEnergy(20);
+                partner.useEnergy(20);
             }
         }
     }
@@ -243,6 +241,7 @@ public abstract class Animal extends Objects{
         Food targetFood = null;
         int minDistance = Integer.MAX_VALUE;
 
+
     for (Location loc : world.getSurroundingTiles(nowLocation, searchRadius)) {
         if (!canGoTo(loc)) continue;
 
@@ -251,8 +250,7 @@ public abstract class Animal extends Objects{
             tile = world.getNonBlocking(loc);
         }
 
-        if (tile instanceof Food food && eatable(food)
-                && distanceCalc(nowLocation, loc) < minDistance) {
+        if (tile instanceof Food food && eatable(food) && distanceCalc(nowLocation, loc) < minDistance) {
             eatLocation = loc;
             targetFood = food;
             minDistance = distanceCalc(nowLocation, loc);
@@ -287,7 +285,9 @@ public abstract class Animal extends Objects{
         if (distanceCalc(nowLocation, homeLocation) <= 1){
             world.remove(this);
             isSleeping = true;
-            currentEnergi += 20;
+            if (getEnergy() > 50) {
+                heal(10);
+            }
         } else {
             goFromHereToHere(world, nowLocation, homeLocation);
         }
@@ -404,7 +404,10 @@ public abstract class Animal extends Objects{
     }
 
     public boolean checkDeath(World world){
-        if (currentHealth <= 0 || currentEnergi <= 0 || age >= maxAge){
+        if (currentEnergi <= 0) {
+            takeDamage(1);
+        }
+        if (currentHealth <= 0 ||  age >= maxAge){
             createCarcass(world, isBig);
             return true;
         }
