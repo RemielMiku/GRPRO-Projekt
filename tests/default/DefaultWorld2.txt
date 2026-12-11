@@ -6,4 +6,4 @@ bear 1
 berry 2
 fungi 5
 Carcass fungi 5
-wolf 2
+wolf 3
