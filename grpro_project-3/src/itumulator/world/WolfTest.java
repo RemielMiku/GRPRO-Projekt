@@ -45,7 +45,7 @@ public class WolfTest {
         WolfPack pack = new WolfPack();
         Wolf wolf = new Wolf(pack);
         w.setTile(new Location(2, 2), wolf);
-        wolf.currentEnergi = 0;
+        wolf.currentHealth = 0;
         day();
         act(wolf);
         assertFalse(w.contains(wolf));
@@ -64,7 +64,7 @@ public class WolfTest {
         day();
         act(wolf);
         act(wolf);
-        assertEquals(wolf.maxEnergi, wolf.currentEnergi);
+        assertEquals(20 + 25, wolf.currentEnergi);
     }
 
     @Test

@@ -273,7 +273,8 @@ public class BearTest {
         Bear b = bearAt(center);
         b.age = b.adultAge;
         b.ageCheck();
-        b.currentEnergi = 0;
+        b.useEnergy(100);
+        b.takeDamage(99);
         day();
         act(b);
         assertFalse(w.contains(b));
@@ -286,7 +287,8 @@ public class BearTest {
     @Test
     public void LeavesCarcassChild() {
         Bear b = bearAt(center);
-        b.currentEnergi = 0;
+        b.useEnergy(100);
+        b.takeDamage(99);
         day();
         act(b);
         assertEquals(1, count(Carcass.class));

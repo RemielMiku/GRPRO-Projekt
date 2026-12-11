@@ -116,7 +116,7 @@ public class BunnyTest {
     @Test
     public void DørOgEfterladerCarcass() {
         Bunny b = bunnyAt(5, 5);
-        b.currentEnergi = 0;
+        b.currentHealth = 0;
         day();
         act(b);
         assertFalse(w.contains(b));
@@ -149,7 +149,7 @@ public class BunnyTest {
         day();
         act(b);
         assertFalse(w.contains(g));
-        assertEquals(b.maxEnergi, b.currentEnergi);
+        assertEquals(20 + g.nutrition(), b.currentEnergi);
         assertEquals(new Location(2, 3), w.getLocation(b));
     }
 

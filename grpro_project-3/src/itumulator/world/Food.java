@@ -1,5 +1,5 @@
 package itumulator.world;
 
 public interface Food {
-    int nutrition();
+    public int nutrition();
 }
