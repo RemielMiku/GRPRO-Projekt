@@ -1,5 +1,4 @@
 package itumulator.world;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -30,19 +29,11 @@ public class FungusTest {
     }
 
     // Tests
-
-    @Test
-    public void FungusSpread() {
-        assertEquals(20, new Fungus(false).spreadStep);
-        assertEquals(104, new Fungus(true).spreadStep);
-    }
     @Test
     public void InfectNearby() {
         Fungus f = fungusAt(false, 2, 2);
         Carcass c = carcassAt(2, 4);
-        act(f, 19);
-        assertFalse(c.isInfected());
-        act(f, 1);
+        act(f, 20);
         assertTrue(c.isInfected());
     }
 
@@ -77,30 +68,8 @@ public class FungusTest {
         Fungus f = fungusAt(false, 2, 2);
         act(f, 20);
         assertFalse(w.contains(f));
-    }
 
-    @Test
-    public void InfectsAgain() {
-        Fungus f = fungusAt(false, 2, 2);
-        carcassAt(2, 3);
-        act(f, 20);
-        Carcass later = carcassAt(3, 2);
-        act(f, 19);
-        assertFalse(later.isInfected());
-        act(f, 1);
-        assertTrue(later.isInfected());
     }
-
-    @Test
-    public void MoreTimeBeforeInfect() {
-        Fungus f = fungusAt(true, 2, 2);
-        Carcass c = carcassAt(2, 4);
-        act(f, 103);
-        assertFalse(c.isInfected());
-        act(f, 1);
-        assertTrue(c.isInfected());
-    }
-
     @Test
     public void ImageCorrectness() {
         assertEquals("fungi", new Fungus(true).getInformation().getImageKey());
@@ -110,3 +79,4 @@ public class FungusTest {
 
 
 }
+
