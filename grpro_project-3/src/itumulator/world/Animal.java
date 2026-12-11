@@ -405,7 +405,7 @@ public abstract class Animal extends Objects{
 
     public boolean checkDeath(World world){
         if (currentEnergi <= 0) {
-            takeDamage(1);
+            takeDamage(30);
         }
         if (currentHealth <= 0 ||  age >= maxAge){
             createCarcass(world, isBig);
