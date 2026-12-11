@@ -1,9 +1,4 @@
 import itumulator.world.*;
-import itumulator.world.Bear;
-import itumulator.world.Bunny;
-import itumulator.world.Carcass;
-import itumulator.world.Wolf;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -173,7 +168,7 @@ public class FileHandler {
         }
     }
 
-    // Placere bjørne med deres fucked teritorium
+    // Placere bjørne med deres teritorium
     private void placeBear(World world, Location coordinate) {
         Location center = coordinate;
         if (center == null) {
@@ -186,7 +181,7 @@ public class FileHandler {
         world.setTile(center, new Bear(center));
     }
 
-    // Finds a nearby free location within a given radius, or returns a random free location if none are found.
+    // Finder ledige locationer
     private Location CloseFreeLocation(World world, Location around, int radius, String type) {
         List<Location> Closeby = new ArrayList<>();
         for (Location l : world.getSurroundingTiles(around, radius)) {
